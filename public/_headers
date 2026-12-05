@@ -1,6 +1,8 @@
-/audi-a4-b5-avant-stance/p/*
+/teste-df8fe2a98a/*
+  X-Robots-Tag: noindex, nofollow
+/teste-df8fe2a98a/audi-a4-b5-avant-stance/p/*
   Cache-Control: public, max-age=31536000, immutable
 /og/*
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=3600
 /*
   X-Content-Type-Options: nosniff
