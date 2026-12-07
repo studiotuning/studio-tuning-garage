@@ -195,7 +195,7 @@ T.forEach((s,i)=>{
 });
 const sEls=[...txt.children],dEls=[...dots.children];
 /* textos divididos (celular em pé): a metade de cima termina logo acima do carro e a de baixo começa logo abaixo, por passo */
-const EDGE={3:[.40,.585],4:[.375,.60],5:[.385,.61],6:[.325,.66]};
+const EDGE={3:[.345,.665],4:[.32,.68],5:[.33,.69],6:[.285,.715]};
 const mqSp=matchMedia('(max-width:899px) and (orientation:portrait)');
 function layoutSp(){const Hh=innerHeight,sa=parseFloat(getComputedStyle(document.documentElement).paddingTop)||0;sEls.forEach((e,i)=>{if(!e.classList.contains('sp'))return;const hd=e.querySelector('.hd'),p2=e.querySelector('.p2'),E=EDGE[i];if(!mqSp.matches||!E){hd.style.top='';p2.style.top='';return}hd.style.top=Math.max(sa+58,E[0]*Hh-hd.offsetHeight)+'px';p2.style.top=(E[1]*Hh)+'px'})}
 layoutSp();addEventListener('resize',layoutSp);addEventListener('orientationchange',layoutSp);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layoutSp);
