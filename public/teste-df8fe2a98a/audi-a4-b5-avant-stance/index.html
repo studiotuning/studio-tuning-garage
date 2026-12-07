@@ -35,6 +35,8 @@ html,body{margin:0;background:var(--ink);color:var(--fg);font-family:var(--body)
 #bar{position:fixed;left:0;bottom:env(safe-area-inset-bottom,0px);height:3px;width:0;background:var(--red)}
 #hint{bottom:calc(env(safe-area-inset-bottom,0px) + 12px);text-align:center;transition:opacity .4s}
 @media(min-width:900px){.s p{font-size:18px}#txt{max-width:390px}.s h2{font-size:clamp(40px,5vw,66px)}}
+.s .p2{margin-top:.7em}
+@media(max-width:899px) and (orientation:portrait){.s.sp{transform:none}.s.sp .hd{position:fixed;left:max(20px,env(safe-area-inset-left,0px));right:64px;top:calc(env(safe-area-inset-top,0px) + 58px);text-shadow:0 1px 14px rgba(0,0,0,.65)}.s.sp .p2{margin-top:0}.s.sp .hd p{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.s{transition:none}}
 </style>
 </head>
@@ -182,10 +184,12 @@ function frame(Tt){
  dEls.forEach((e,j)=>e.classList.toggle('on',j===act));
  document.getElementById('ct').textContent=(act+1)+' de '+S.length;
 }
+function splitTxt(t){const m=t.match(/[^.!?]+[.!?]+\s*/g);if(!m||m.length<2||t.length<=200)return null;let best=1,bd=1e9;for(let k=1;k<m.length;k++){const a=m.slice(0,k).join('').length,df=Math.abs(a-(t.length-a));if(df<bd){bd=df;best=k}}return[m.slice(0,best).join('').trim(),m.slice(best).join('').trim()]}
 T.forEach((s,i)=>{
  const d=document.createElement('div');d.className='s';
- d.innerHTML='<small></small><h2></h2><p></p>'+(s[3]?'<a class="go" href="/teste-df8fe2a98a/">Ver a garagem</a>':'');
- d.children[0].textContent=s[0];d.children[1].textContent=s[1];d.children[2].textContent=s[2];txt.appendChild(d);
+ const sp=(!S[i].det&&!s[3])?splitTxt(s[2]):null;if(sp)d.classList.add('sp');
+ d.innerHTML='<div class="hd"><small></small><h2></h2><p class="p1"></p></div>'+(sp?'<p class="p2"></p>':'')+(s[3]?'<a class="go" href="/teste-df8fe2a98a/" target="_blank" rel="noopener">Ver a garagem</a>':'');
+ const q=k=>d.querySelector(k);q('small').textContent=s[0];q('h2').textContent=s[1];q('.p1').textContent=sp?sp[0]:s[2];if(sp)q('.p2').textContent=sp[1];txt.appendChild(d);
  const b=document.createElement('button');b.setAttribute('aria-label',s[1]);
  const j=ST.findIndex(x=>x.k==='hold'&&x.a===i);
  b.onclick=()=>{const m=document.documentElement.scrollHeight-innerHeight;scrollTo({top:m*(st0[j]+.05)/TOT,behavior:'smooth'})};dots.appendChild(b);
