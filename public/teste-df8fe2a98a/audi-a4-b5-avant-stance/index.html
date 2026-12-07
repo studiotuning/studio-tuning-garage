@@ -35,7 +35,7 @@ html,body{margin:0;background:var(--ink);color:var(--fg);font-family:var(--body)
 #bar{position:fixed;left:0;bottom:env(safe-area-inset-bottom,0px);height:3px;width:0;background:var(--red)}
 #hint{bottom:calc(env(safe-area-inset-bottom,0px) + 12px);text-align:center;transition:opacity .4s}
 @media(min-width:900px){.s p{font-size:18px}#txt{max-width:390px}.s h2{font-size:clamp(40px,5vw,66px)}}
-.s .p2{margin-top:.7em}
+.s .p2{margin-top:.7em}.s.fs .p2{margin-top:0}.s .hd p:empty{display:none}
 @media(max-width:899px) and (orientation:portrait){.s.sp{transform:none}.s.sp .hd{position:fixed;left:max(20px,env(safe-area-inset-left,0px));right:64px;top:calc(env(safe-area-inset-top,0px) + 58px);text-shadow:0 1px 14px rgba(0,0,0,.65)}.s.sp .p2{margin-top:0;position:fixed;left:max(20px,env(safe-area-inset-left,0px));right:64px;text-shadow:0 1px 14px rgba(0,0,0,.65)}.s.sp .hd p{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.s{transition:none}}
 </style>
@@ -183,10 +183,11 @@ function frame(Tt){
  dEls.forEach((e,j)=>e.classList.toggle('on',j===act));
  document.getElementById('ct').textContent=(act+1)+' de '+T.length;
 }
+const FORCE=new Set([7,9,10]);
 function splitTxt(t){const m=t.match(/[^.!?]+[.!?]+\s*/g);if(!m||m.length<2||t.length<=200)return null;let best=1,bd=1e9;for(let k=1;k<m.length;k++){const a=m.slice(0,k).join('').length,df=Math.abs(a-t.length*.4);if(df<bd){bd=df;best=k}}return[m.slice(0,best).join('').trim(),m.slice(best).join('').trim()]}
 T.forEach((s,i)=>{
  const d=document.createElement('div');d.className='s';
- const sp=(!S[i].det&&!s[3])?splitTxt(s[2]):null;if(sp)d.classList.add('sp');
+ const sp=FORCE.has(i)?['',s[2]]:(!S[i].det?splitTxt(s[2]):null);if(sp)d.classList.add('sp');if(FORCE.has(i))d.classList.add('fs');
  d.innerHTML='<div class="hd"><small></small><h2></h2><p class="p1"></p></div>'+(sp?'<p class="p2"></p>':'')+(s[3]?'<a class="go" href="/teste-df8fe2a98a/" target="_blank" rel="noopener">Ver a garagem</a>':'');
  const q=k=>d.querySelector(k);q('small').textContent=s[0];q('h2').textContent=s[1];q('.p1').textContent=sp?sp[0]:s[2];if(sp)q('.p2').textContent=sp[1];txt.appendChild(d);
  const b=document.createElement('button');b.setAttribute('aria-label',s[1]);
@@ -195,7 +196,7 @@ T.forEach((s,i)=>{
 });
 const sEls=[...txt.children],dEls=[...dots.children];
 /* textos divididos (celular em pé): a metade de cima termina logo acima do carro e a de baixo começa logo abaixo, por passo */
-const EDGE={3:[.345,.665],4:[.32,.68],5:[.33,.69],6:[.285,.715]};
+const EDGE={3:[.345,.665],4:[.325,.685],5:[.325,.685],6:[.285,.715],7:[.35,.665],9:[.335,.70],10:[.335,.70]};
 const mqSp=matchMedia('(max-width:899px) and (orientation:portrait)');
 function layoutSp(){const Hh=innerHeight,sa=parseFloat(getComputedStyle(document.documentElement).paddingTop)||0;sEls.forEach((e,i)=>{if(!e.classList.contains('sp'))return;const hd=e.querySelector('.hd'),p2=e.querySelector('.p2'),E=EDGE[i];if(!mqSp.matches||!E){hd.style.top='';p2.style.top='';return}hd.style.top=Math.max(sa+58,E[0]*Hh-hd.offsetHeight)+'px';p2.style.top=(E[1]*Hh)+'px'})}
 layoutSp();addEventListener('resize',layoutSp);addEventListener('orientationchange',layoutSp);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layoutSp);
