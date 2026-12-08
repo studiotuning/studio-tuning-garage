@@ -107,7 +107,7 @@ setVar();
 const vc=document.createElement('canvas');vc.width=1080;vc.height=1920;
 vc.style.cssText='position:absolute;left:0;top:0;transform-origin:0 0;opacity:0;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect';
 stage.appendChild(vc);const cxv=vc.getContext('2d');
-const NF=PK.reduce((a,p)=>a+p.off.length-1,0),blobs=new Array(NF),cache=new Map(),pend=new Set();let lastKey='';
+const NF=PK.reduce((a,p)=>a+p.off.length-1,0),blobs=new Array(NF),cache=new Map(),pend=new Set();let lastKey='';let WR=9;
 const packSt={},packOK={};
 function loadPack(k,n){n=n||0;const p=PK[k];
  return packSt[k]=fetch('p/'+SET+k+'.webp').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(ab=>{
@@ -118,7 +118,7 @@ let ci=0,run=0;
 function pump(){while(run<2){let best=null,bd=1e9;for(const x of need){if(packSt[x.k]!==undefined)continue;const d=(x.j-ci+ST.length)%ST.length;if(d<bd){bd=d;best=x}}if(!best)return;run++;loadPack(best.k).then(()=>{run--;pump()})}}
 function want(i){if(i<0||i>=NF||!blobs[i]||cache.has(i)||pend.has(i))return;pend.add(i);createImageBitmap(blobs[i]).then(b=>{pend.delete(i);cache.set(i,b)}).catch(()=>pend.delete(i))}
 function near(i,lo,hi){for(let d=0;d<=hi-lo;d++){const a=cache.get(i-d);if(a&&i-d>=lo)return a;const b=cache.get(i+d);if(b&&i+d<=hi)return b}return null}
-function warm(c){for(let d=0;d<=9;d++){want(c+d);want(c-d)}for(const [k,b] of cache)if(Math.abs(k-c)>13){b.close();cache.delete(k)}}
+function warm(c){for(let d=0;d<=WR;d++){want(c+d);want(c-d)}for(const [k,b] of cache)if(Math.abs(k-c)>WR+4){b.close();cache.delete(k)}}
 function slotOf(v,s){const ix=v.ix;let b=0,bd=1e9;for(let k=0;k<ix.length;k++){const d=Math.abs(ix[k]-s);if(d<bd){bd=d;b=k}}return b}
 const ids=new WeakMap();let uid=0;const bid=b=>{if(!b)return 0;let v=ids.get(b);if(!v){v=++uid;ids.set(b,v)}return v};
 function drawVid(v,s,R,dx){
@@ -209,17 +209,17 @@ addEventListener('resize',()=>{W=innerWidth;H=innerHeight;setVar()});
 let cur=0;
 function tick(now){autoStep(now||performance.now());
  const m=document.documentElement.scrollHeight-innerHeight,p=m>0?Math.min(1,Math.max(0,scrollY/m)):0;
- cur+=(p-cur)*(auto?.4:.12);if(Math.abs(p-cur)<1e-4)cur=p;
+ cur+=(p-cur)*(auto?.7:.12);if(Math.abs(p-cur)<1e-4)cur=p;
  frame(cur*TOT);
  document.getElementById('bar').style.width=(cur*100)+'%';
  document.getElementById('hint').style.opacity=(cur<.02&&!auto)?1:0;
  requestAnimationFrame(tick)}
 /* rolagem automática: espera ~10 s em cada texto e passa rápido pelos giros; qualquer gesto do visitante pausa */
-let HOLD_SEC=10,MOVE_UPS=1.0;
+let HOLD_SEC=10,MOVE_UPS=2.2;
 let auto=false,apos=0,alast=0;
 const abtn=document.getElementById('auto');
 const ICO={play:'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z"/></svg>',pause:'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.5h2.6v9H2.5zM6.9 1.5h2.6v9H6.9z"/></svg>'};
-function setAuto(on){auto=on;abtn.setAttribute('aria-pressed',on?'true':'false');abtn.innerHTML=on?ICO.pause:ICO.play;abtn.setAttribute('aria-label',on?'Pausar rolagem automática':'Rolagem automática');abtn.title=abtn.getAttribute('aria-label');
+function setAuto(on){auto=on;WR=on?(innerWidth>=innerHeight&&innerWidth>=900?28:22):9;abtn.setAttribute('aria-pressed',on?'true':'false');abtn.innerHTML=on?ICO.pause:ICO.play;abtn.setAttribute('aria-label',on?'Pausar rolagem automática':'Rolagem automática');abtn.title=abtn.getAttribute('aria-label');
  if(on){const m=document.documentElement.scrollHeight-innerHeight;apos=m>0?Math.min(1,scrollY/m)*TOT:0;if(atEnd())apos=0;alast=performance.now()}}
 function segAt(x){let j=0;while(j<ST.length-1&&x>=st0[j]+ST[j].d)j++;return j}
 function autoStep(now){if(!auto)return;const dt=Math.min(.05,Math.max(0,(now-alast)/1000));alast=now;
