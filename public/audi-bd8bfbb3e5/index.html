@@ -12,7 +12,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--ink);color:var(--fg);font-family:var(--body)}
 #spacer{height:1200vh}
-#stage{position:fixed;inset:0;overflow:hidden;background:#4a2630}
+#stage{position:fixed;left:0;right:0;top:0;height:100vh;height:100lvh;overflow:hidden;background:#4a2630}
 .ly{position:absolute;inset:0;opacity:0;overflow:hidden}
 .ly .mn{position:absolute;left:0;top:0;transform-origin:0 0}
 .shade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(6,8,12,.9) 0%,rgba(6,8,12,.55) 30%,transparent 56%),linear-gradient(180deg,rgba(6,8,12,.55),transparent 16%)}
@@ -23,6 +23,10 @@ html,body{margin:0;background:var(--ink);color:var(--fg);font-family:var(--body)
 .top .r{display:flex;align-items:center;gap:12px}
 #auto{pointer-events:auto;width:30px;height:30px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:var(--fg);opacity:.55;cursor:pointer;display:grid;place-items:center;transition:opacity .2s,background .2s}
 #auto:hover,#auto[aria-pressed=true]{opacity:.95}
+#fs{pointer-events:auto;width:30px;height:30px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:var(--fg);opacity:.55;cursor:pointer;display:grid;place-items:center;transition:opacity .2s}
+#fs:hover,#fs[aria-pressed=true]{opacity:.95}
+#fs:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+#fs svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.5}
 #auto:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 #auto svg{width:12px;height:12px;fill:currentColor}
 #txt{position:fixed;left:max(20px,env(safe-area-inset-left,0px));right:64px;bottom:calc(env(safe-area-inset-bottom,0px) + 40px);max-width:560px}
@@ -49,7 +53,7 @@ html,body{margin:0;background:var(--ink);color:var(--fg);font-family:var(--body)
 <div id="spacer"></div>
 <div id="stage"></div>
 <div class="shade"></div>
-<div class="hud top"><span>Studio Tuning Garage</span><span class="r"><button id="auto" type="button" aria-label="Rolagem automática" aria-pressed="false"></button><span id="ct"></span></span></div>
+<div class="hud top"><span>Studio Tuning Garage</span><span class="r"><button id="fs" type="button" aria-label="Tela cheia" aria-pressed="false" hidden></button><button id="auto" type="button" aria-label="Rolagem automática" aria-pressed="false"></button><span id="ct"></span></span></div>
 <div id="txt"></div>
 <div id="dots"></div>
 <div class="hud" id="hint">Role para navegar</div>
@@ -95,7 +99,7 @@ const ST=[];S.forEach((s,n)=>{ST.push({k:'hold',a:n,d:n===S.length-1?.4:1.1});if
 let TOT=0;const st0=[];ST.forEach(s=>{st0.push(TOT);TOT+=s.d});
 const UPV=75;document.getElementById('spacer').style.height=(TOT*UPV+100)+'vh';
 const stage=document.getElementById('stage'),txt=document.getElementById('txt'),dots=document.getElementById('dots');
-const L={};let W=innerWidth,H=innerHeight,VAR='p';
+const L={};const LHp=document.createElement('div');LHp.style.cssText='position:fixed;left:0;top:0;width:1px;height:100vh;height:100lvh;visibility:hidden;pointer-events:none';document.body.appendChild(LHp);const LH=()=>LHp.offsetHeight||innerHeight;let W=innerWidth,H=LH(),VAR='p';
 const V=k=>D[k][VAR]||D[k].p;
 for(const k in D){const ly=document.createElement('div');ly.className='ly';
  const mn=new Image();mn.className='mn';mn.alt='';mn.decoding='async';
@@ -205,7 +209,7 @@ const EDGE={3:[.345,.665],4:[.325,.685],5:[.325,.685],6:[.285,.715],7:[.35,.665]
 const mqSp=matchMedia('(max-width:899px) and (orientation:portrait)');
 function layoutSp(){const Hh=innerHeight,sa=parseFloat(getComputedStyle(document.documentElement).paddingTop)||0;sEls.forEach((e,i)=>{if(!e.classList.contains('sp'))return;const hd=e.querySelector('.hd'),p2=e.querySelector('.p2'),E=EDGE[i];if(!mqSp.matches||!E){hd.style.top='';p2.style.top='';return}hd.style.top=Math.max(sa+58,E[0]*Hh-hd.offsetHeight)+'px';p2.style.top=(E[1]*Hh)+'px'})}
 layoutSp();addEventListener('resize',layoutSp);addEventListener('orientationchange',layoutSp);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layoutSp);
-addEventListener('resize',()=>{W=innerWidth;H=innerHeight;setVar()});
+addEventListener('resize',()=>{W=innerWidth;H=LH();setVar()});
 let cur=0;
 function tick(now){autoStep(now||performance.now());
  const m=document.documentElement.scrollHeight-innerHeight,p=m>0?Math.min(1,Math.max(0,scrollY/m)):0;
@@ -229,7 +233,14 @@ function autoStep(now){if(!auto)return;const dt=Math.min(.05,Math.max(0,(now-ala
  apos=np;
  if(apos>=TOT){apos=0;cur=0;scrollTo({top:0,behavior:'instant'});return}
  const m=document.documentElement.scrollHeight-innerHeight;scrollTo({top:apos/TOT*m,behavior:'instant'})}
-abtn.addEventListener('click',()=>setAuto(!auto));
+const fsb=document.getElementById('fs'),de=document.documentElement;
+const FSI={on:'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 4.5v-3h3M7.5 1.5h3v3M10.5 7.5v3h-3M4.5 10.5h-3v-3"/></svg>',off:'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 1.5v3h-3M10.5 4.5h-3v-3M7.5 10.5v-3h3M1.5 7.5h3v3"/></svg>'};
+const fsOK=!!(document.fullscreenEnabled&&de.requestFullscreen);
+const inFS=()=>!!document.fullscreenElement;
+function fsUpd(){const o=inFS();fsb.innerHTML=o?FSI.off:FSI.on;fsb.setAttribute('aria-pressed',o?'true':'false');fsb.setAttribute('aria-label',o?'Sair da tela cheia':'Tela cheia');fsb.title=fsb.getAttribute('aria-label')}
+function enterFS(){if(fsOK&&!inFS()){try{const r=de.requestFullscreen({navigationUI:'hide'});if(r&&r.catch)r.catch(()=>{})}catch(e){}}}
+if(fsOK){fsb.hidden=false;fsUpd();document.addEventListener('fullscreenchange',fsUpd);fsb.addEventListener('click',()=>{if(inFS()){try{document.exitFullscreen()}catch(e){}}else enterFS()})}
+abtn.addEventListener('click',()=>{const on=!auto;setAuto(on);if(on)enterFS()});
 ['wheel','touchstart'].forEach(ev=>addEventListener(ev,e=>{if(auto&&!(e.target&&e.target.closest&&e.target.closest('#auto')))setAuto(false)},{passive:true}));
 addEventListener('keydown',e=>{if(auto&&['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(e.key)&&!(e.target&&e.target.closest&&e.target.closest('#auto')))setAuto(false)});
 dots.addEventListener('click',()=>{if(auto)setAuto(false)});
