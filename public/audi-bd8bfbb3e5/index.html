@@ -229,7 +229,7 @@ let HOLD_SEC=10,MOVE_UPS=2.2;
 let auto=false,apos=0,alast=0;
 const abtn=document.getElementById('auto');
 const ICO={play:'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z"/></svg>',pause:'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.5h2.6v9H2.5zM6.9 1.5h2.6v9H6.9z"/></svg>'};
-function setAuto(on){auto=on;WR=on?(innerWidth>=innerHeight&&innerWidth>=900?28:22):9;abtn.setAttribute('aria-pressed',on?'true':'false');abtn.innerHTML=on?ICO.pause:ICO.play;abtn.setAttribute('aria-label',on?'Pausar rolagem automática':'Rolagem automática');abtn.title=abtn.getAttribute('aria-label');
+function setAuto(on){auto=on;if(typeof wlSync==='function')setTimeout(wlSync,0);WR=on?(innerWidth>=innerHeight&&innerWidth>=900?28:22):9;abtn.setAttribute('aria-pressed',on?'true':'false');abtn.innerHTML=on?ICO.pause:ICO.play;abtn.setAttribute('aria-label',on?'Pausar rolagem automática':'Rolagem automática');abtn.title=abtn.getAttribute('aria-label');
  if(on){const m=SC.scrollHeight-SC.clientHeight;apos=m>0?Math.min(1,SC.scrollTop/m)*TOT:0;if(atEnd())apos=0;alast=performance.now()}}
 function segAt(x){let j=0;while(j<ST.length-1&&x>=st0[j]+ST[j].d)j++;return j}
 function autoStep(now){if(!auto)return;const dt=Math.min(.05,Math.max(0,(now-alast)/1000));alast=now;
@@ -246,8 +246,14 @@ const inFS=()=>!!document.fullscreenElement;
 function fsUpd(){const o=inFS();fsb.innerHTML=o?FSI.off:FSI.on;fsb.setAttribute('aria-pressed',o?'true':'false');fsb.setAttribute('aria-label',o?'Sair da tela cheia':'Tela cheia');fsb.title=fsb.getAttribute('aria-label')}
 function enterFS(){if(fsOK&&!inFS()){try{const r=de.requestFullscreen({navigationUI:'hide'});if(r&&r.catch)r.catch(()=>{})}catch(e){}}}
 if(fsOK){fsb.hidden=false;fsUpd();document.addEventListener('fullscreenchange',fsUpd);fsb.addEventListener('click',()=>{if(inFS()){try{document.exitFullscreen()}catch(e){}}else enterFS()})}
+let wl=null;
+async function wlSync(){const need=auto||!!document.fullscreenElement;
+ try{if(need&&!wl&&navigator.wakeLock&&document.visibilityState==='visible'){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}
+ else if(!need&&wl){const w=wl;wl=null;await w.release()}}catch(e){wl=null}}
+document.addEventListener('fullscreenchange',wlSync);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')wlSync()});
 try{SC.focus({preventScroll:true})}catch(e){}
-abtn.addEventListener('click',()=>{const on=!auto;setAuto(on);if(on)enterFS()});
+abtn.addEventListener('click',()=>{const on=!auto;setAuto(on);if(on)enterFS();wlSync()});
 ['wheel','touchstart'].forEach(ev=>addEventListener(ev,e=>{if(auto&&!(e.target&&e.target.closest&&e.target.closest('#auto')))setAuto(false)},{passive:true}));
 addEventListener('keydown',e=>{if(auto&&['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(e.key)&&!(e.target&&e.target.closest&&e.target.closest('#auto')))setAuto(false)});
 dots.addEventListener('click',()=>{if(auto)setAuto(false)});
