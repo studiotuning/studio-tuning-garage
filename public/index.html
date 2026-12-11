@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="description" content="A garagem virtual do @studiotuning: carros rebaixados para ver em scroll, de perto e por todos os lados."><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Studio Tuning Garage"><meta property="og:title" content="Studio Tuning Garage"><meta property="og:description" content="A garagem virtual do @studiotuning: carros rebaixados para ver em scroll, de perto e por todos os lados."><meta property="og:url" content="https://garage.studiotuning.com.br/"><meta property="og:image" content="https://garage.studiotuning.com.br/og/home.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.png"><link rel="canonical" href="https://garage.studiotuning.com.br/">
+<meta charset="utf-8"><meta name="description" content="A garagem virtual do @studiotuning: carros rebaixados para ver em scroll, de perto e por todos os lados."><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Studio Tuning Garage"><meta property="og:title" content="Studio Tuning Garage"><meta property="og:description" content="A garagem virtual do @studiotuning: carros rebaixados para ver em scroll, de perto e por todos os lados."><meta property="og:url" content="https://garage.studiotuning.com.br/"><meta property="og:image" content="https://garage.studiotuning.com.br/og/home.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-st-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-st-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="canonical" href="https://garage.studiotuning.com.br/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Studio Tuning Garage</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -38,7 +38,8 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:va
 .nav{display:flex;align-items:center;gap:26px;height:62px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
 .brand img{width:auto;height:40px}
-.brand span{font:400 22px/1 var(--display);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.brand span{font:400 22px/1 var(--display);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;text-box:trim-both cap alphabetic;transform:translateY(-.5px)}
+@supports not (text-box:trim-both cap alphabetic){.brand span{transform:translateY(-.07em)}}
 .brand i{font-style:normal}
 @media(max-width:560px){.brand i{display:none}}
 .nav a.l{font-size:16px;color:var(--mut);text-decoration:none;white-space:nowrap}
@@ -288,7 +289,7 @@ document.documentElement.classList.add("il");
 
 <header id="top">
   <div class="w nav">
-    <a class="brand" href="#" aria-label="Studio Tuning Garage, início"><img src="/fotos/logo-st.png" alt="" width="34" height="38"><span>Studio Tuning<i> Garage</i></span></a>
+    <a class="brand" href="#" aria-label="Studio Tuning Garage, início"><img src="/fotos/logo-st.png" alt="" width="34" height="38"><span>Garage</span></a>
     <a class="l" id="nav-how" href="#como-contratar">Como contratar</a>
     <a class="l ig" href="https://www.instagram.com/studiotuning/" target="_blank" rel="noopener">Instagram</a>
     <button class="mtoggle" id="mtoggle" type="button" aria-expanded="false" aria-controls="menu">Marcas</button>
