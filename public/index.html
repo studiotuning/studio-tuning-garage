@@ -174,6 +174,18 @@ footer b{color:var(--fg);font-weight:600}
 .prices figure img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #232846}
 @media(max-width:860px){.prices .grid{grid-template-columns:1fr}.prices figure{max-width:100%}}
 @media(max-width:560px){.col{gap:10px}.col .half{grid-column:1/-1}.col figcaption{font-size:16px;padding:8px 12px}}
+
+/* destaque do Como contratar */
+.nav a.hire{display:inline-flex;align-items:center;background:var(--red);color:#fff;font-weight:600;font-size:15px;line-height:1;padding:11px 18px;border-radius:3px;transition:background .15s;animation:hirepulse 2.8s ease-out 1.2s infinite}
+.nav a.hire:hover,.nav a.hire[aria-current]{background:#ff3e47;color:#fff}
+.nav a.hire .sm{display:none}
+.nav a.hire+a.l{margin-left:0}
+@keyframes hirepulse{0%{box-shadow:0 0 0 0 rgba(229,38,47,.55)}70%,100%{box-shadow:0 0 0 12px rgba(229,38,47,0)}}
+.hero-cta{margin:22px 0 0}
+.hero-cta .btn{font-size:18px;padding:18px 30px;animation:hirepulse 2.8s ease-out 1.2s infinite}
+@media(max-width:760px){.nav a.hire{display:inline-flex;padding:10px 14px}.nav a.hire .lg{display:none}.nav a.hire .sm{display:inline}}
+@media(max-width:380px){.nav{gap:8px}.brand{gap:8px}.brand span{font-size:17px}.nav a.hire,.mtoggle{padding:9px 10px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.nav a.hire,.hero-cta .btn{animation:none}}
 </style>
 </head>
 <body>
@@ -290,7 +302,7 @@ document.documentElement.classList.add("il");
 <header id="top">
   <div class="w nav">
     <a class="brand" href="#" aria-label="Studio Tuning Garage, início"><img src="/fotos/logo-st.png" alt="" width="34" height="38"><span>Garage</span></a>
-    <a class="l" id="nav-how" href="#como-contratar">Como contratar</a>
+    <a class="l hire" id="nav-how" href="#como-contratar"><span class="lg">Como contratar</span><span class="sm">Contratar</span></a>
     <a class="l ig" href="https://www.instagram.com/studiotuning/" target="_blank" rel="noopener">Instagram</a>
     <button class="mtoggle" id="mtoggle" type="button" aria-expanded="false" aria-controls="menu">Marcas</button>
   </div>
@@ -303,6 +315,7 @@ document.documentElement.classList.add("il");
       <div class="w">
         <h1 class="display"><span>Studio Tuning</span><span class="o">Garage</span></h1>
         <p>Projetos de carros que passaram pelo estúdio. Escolha uma marca no menu, veja os modelos e abra a página de cada um.</p>
+        <p class="hero-cta"><a class="btn" href="#como-contratar">Como contratar</a></p>
       </div>
     </section>
 
