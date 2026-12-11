@@ -18,9 +18,9 @@ body{margin:0;background:var(--ink);color:var(--fg);font:400 18px/1.55 var(--bod
 .bg{position:fixed;inset:0;background:url(/fotos/santana.jpg) center 40%/cover no-repeat;filter:saturate(.7)}
 .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,11,16,.82) 0%,rgba(9,11,16,.66) 40%,rgba(9,11,16,.94) 100%)}
 main{position:relative;min-height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:max(24px,env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px))}
-.top{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;width:max-content}
-.top img{width:auto;height:42px}
-.top span{font:400 22px/1 var(--display);letter-spacing:.05em;text-transform:uppercase}
+.top{display:inline-flex;align-items:center;gap:9px;color:var(--fg);text-decoration:none;font:600 15px/1 var(--body);width:max-content;padding:6px 10px 6px 0}
+.top img{height:22px;width:auto;display:block}
+.top:hover span{text-decoration:underline;text-underline-offset:3px}
 .mid{max-width:920px}
 .kick{margin:0 0 14px;font:600 clamp(16px,2vw,20px)/1.2 var(--body);color:#d7d8de}
 .kick b{color:var(--red);font-weight:600}
@@ -40,7 +40,7 @@ p.t{margin:22px 0 0;max-width:34ch;font-size:clamp(18px,2.2vw,22px);color:#d7d8d
 <body>
 <div class="bg" role="img" aria-label="Volkswagen Santana, Santana ST, rodas Borbet aro 16 tala 9"></div>
 <main>
-  <a class="top" href="/" aria-label="Studio Tuning Garage, voltar para a garagem"><img src="/fotos/logo-st.png" alt="" width="36" height="40"><span>Studio Tuning Garage</span></a>
+  <a class="bk top" href="/" aria-label="Voltar para a garagem"><img src="/fotos/logo-st.png" alt="" width="19" height="22"><span>Studio Tuning Garage</span></a>
   <div class="mid">
     <p class="kick"><b>Volkswagen Santana</b> · Santana ST</p>
     <h1>Em<b>breve</b></h1>

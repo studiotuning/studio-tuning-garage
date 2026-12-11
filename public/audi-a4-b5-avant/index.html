@@ -51,6 +51,7 @@ html,body{height:100%;overflow:hidden}
 .s .p2{margin-top:.7em}.s.fs .p2{margin-top:0}.s .hd p:empty{display:none}
 @media(max-width:899px) and (orientation:portrait){.s.sp{transform:none}.s.sp .hd{position:fixed;left:max(20px,env(safe-area-inset-left,0px));right:64px;top:calc(env(safe-area-inset-top,0px) + 58px);text-shadow:0 1px 14px rgba(0,0,0,.65)}.s.sp .p2{margin-top:0;position:fixed;left:max(20px,env(safe-area-inset-left,0px));right:64px;text-shadow:0 1px 14px rgba(0,0,0,.65)}.s.sp .hd p{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.s{transition:none}}
+.top a.bk{display:inline-flex;align-items:center;gap:9px;padding:6px 10px 6px 0}.top a.bk img{height:22px;width:auto;display:block}.top a.bk:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:4px}
 </style>
 </head>
 <body>
@@ -58,7 +59,7 @@ html,body{height:100%;overflow:hidden}
 <div id="spacer"></div>
 <div id="stage"></div>
 <div class="shade"></div>
-<div class="hud top"><span>Studio Tuning Garage</span><span class="r"><button id="fs" type="button" aria-label="Tela cheia" aria-pressed="false" hidden></button><button id="auto" type="button" aria-label="Rolagem automática" aria-pressed="false"></button><span id="ct"></span></span></div>
+<div class="hud top"><a class="bk" href="/" aria-label="Voltar para a garagem"><img src="/fotos/logo-st.png" alt="" width="19" height="22"><span>Studio Tuning Garage</span></a><span class="r"><button id="fs" type="button" aria-label="Tela cheia" aria-pressed="false" hidden></button><button id="auto" type="button" aria-label="Rolagem automática" aria-pressed="false"></button><span id="ct"></span></span></div>
 <div id="txt"></div>
 <div id="dots"></div>
 <div class="hud" id="hint">Role para navegar</div>
