@@ -3,7 +3,7 @@
 (function(){
 "use strict";
 var IDS={
-  ga4:"",    /* Google Analytics 4, ex.: G-XXXXXXXXXX */
+  ga4:"G-J4RQRCNTRX",    /* Google Analytics 4, ex.: G-XXXXXXXXXX */
   ads:"",    /* Google Ads, ex.: AW-XXXXXXXXXX */
   meta:""    /* Meta Pixel (Instagram/Facebook Ads), ex.: 1234567890123456 */
 };
