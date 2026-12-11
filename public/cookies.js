@@ -5,7 +5,7 @@
 var IDS={
   ga4:"G-J4RQRCNTRX",    /* Google Analytics 4, ex.: G-XXXXXXXXXX */
   ads:"AW-18629727692",    /* Google Ads, ex.: AW-XXXXXXXXXX */
-  meta:""    /* Meta Pixel (Instagram/Facebook Ads), ex.: 1234567890123456 */
+  meta:"1675706254254379"    /* Meta Pixel (Instagram/Facebook Ads), ex.: 1234567890123456 */
 };
 var KEY="st-cookies",VER=1,POLICY="/politica-de-cookies/";
 var hasAnalytics=!!IDS.ga4,hasMarketing=!!(IDS.ads||IDS.meta);
