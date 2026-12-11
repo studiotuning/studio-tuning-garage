@@ -1,10 +1,10 @@
 /teste-df8fe2a98a/*
   X-Robots-Tag: noindex, nofollow
-/audi-bd8bfbb3e5/*
-  X-Robots-Tag: noindex, nofollow
-/audi-bd8bfbb3e5/p/*
+/audi-a4-b5-avant/p/*
   Cache-Control: public, max-age=31536000, immutable
 /og/*
   Cache-Control: public, max-age=3600
+/fotos/*
+  Cache-Control: public, max-age=86400
 /*
   X-Content-Type-Options: nosniff
