@@ -26,14 +26,19 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);color:var(-
 #logo img{width:100%;height:100%;display:block}
 #logo.on{opacity:1}
 #logo.end{height:min(15vh,150px);left:max(20px,env(safe-area-inset-left,0px));top:calc(env(safe-area-inset-top,0px) + 62px);transform:none}
-#txt{position:fixed;left:max(20px,env(safe-area-inset-left,0px));right:64px;bottom:calc(env(safe-area-inset-bottom,0px) + 40px);max-width:560px;z-index:4}
-.s{position:absolute;left:0;bottom:0;right:0;opacity:0;transform:translateY(14px);transition:opacity .4s,transform .4s;pointer-events:none}
-.s.on{opacity:1;transform:none;pointer-events:auto}
-.s small{display:block;color:var(--mut);font-size:15px;font-weight:500}
-.s h2{margin:4px 0 10px;font:400 clamp(40px,9vw,88px)/.96 var(--display);text-transform:uppercase}
-.s p{margin:0;color:var(--mut);font-size:16.5px;line-height:1.5;max-width:46ch}
-.s p+p{margin-top:8px}
-.s a.go{display:inline-block;margin-top:16px;padding:13px 20px;border-radius:3px;background:var(--red);color:#fff;font-weight:600;text-decoration:none}
+#txt{position:fixed;left:max(20px,env(safe-area-inset-left,0px));right:64px;top:calc(env(safe-area-inset-top,0px) + 62px);bottom:calc(env(safe-area-inset-bottom,0px) + 32px);max-width:560px;z-index:4;pointer-events:none}
+.s{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;opacity:0;transition:opacity .4s;pointer-events:none}
+.s.on{opacity:1}
+.s.on .bt,.s.on .tp{pointer-events:auto}
+.tp{padding-right:0}
+body.msm .tp{padding-right:76px}
+.s small{display:block;color:var(--mut);font-size:13px;font-weight:500}
+.s h2{margin:2px 0 6px;font:400 clamp(26px,4.8vh,40px)/1 var(--display);text-transform:uppercase}
+.s.cv h2{font-size:clamp(34px,7vh,60px)}
+.s p{margin:0;color:var(--mut);font-size:13.5px;line-height:1.42;max-width:48ch}
+.s p+p{margin-top:6px}
+.s .bt{text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.s a.go{display:inline-block;margin-top:12px;padding:10px 16px;border-radius:3px;background:var(--red);color:#fff;font-weight:600;font-size:14px;text-decoration:none}
 .s a.go:focus-visible{outline:2px solid #fff;outline-offset:3px}
 #dots{position:fixed;right:max(14px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;z-index:6}
 #dots button{width:22px;height:22px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
@@ -43,7 +48,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);color:var(-
 #bar{position:fixed;left:0;bottom:env(safe-area-inset-bottom,0px);height:3px;width:0;background:var(--red);z-index:6}
 #hint{bottom:calc(env(safe-area-inset-bottom,0px) + 12px);text-align:center;transition:opacity .4s}
 /* mapa da rota */
-#mapw{position:fixed;left:max(16px,env(safe-area-inset-left,0px));top:calc(env(safe-area-inset-top,0px) + 58px);transform-origin:0 0;transition:transform .7s cubic-bezier(.65,0,.25,1),opacity .5s;opacity:0;pointer-events:none;z-index:3}
+#mapw{position:fixed;left:16px;top:60px;transform-origin:0 0;transition:transform .7s cubic-bezier(.65,0,.25,1),opacity .5s;opacity:0;pointer-events:none;z-index:3}
 #mapw.on{opacity:1}
 #mapw svg{display:block;width:100%;height:100%;overflow:visible}
 .bgm{fill:rgba(6,12,20,.5);stroke:rgba(255,255,255,.2);stroke-width:1}
@@ -61,17 +66,17 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);color:var(-
 #cap{position:fixed;z-index:3;color:var(--mut);font-size:12.5px;line-height:1.3;pointer-events:none;opacity:0;transition:opacity .5s,left .7s,top .7s;max-width:190px}
 #cap.on{opacity:1}
 #cap b{color:#fff;font-weight:600}
-#legs{position:fixed;z-index:3;margin:0;padding:0;list-style:none;opacity:0;pointer-events:none;transition:opacity .5s .25s;font-size:12.5px;line-height:1.2;color:var(--mut)}
+#legs{position:fixed;z-index:3;margin:0;padding:0;list-style:none;opacity:0;pointer-events:none;transition:opacity .5s .25s;font-size:12px;line-height:1.2;color:var(--mut)}
 #legs.on{opacity:1}
-#legs li{display:flex;gap:7px;padding:2px 7px;border-left:2px solid rgba(255,255,255,.18);transition:background .25s,border-color .25s,color .25s}
+#legs li{display:flex;gap:7px;padding:1px 7px;border-left:2px solid rgba(255,255,255,.18);transition:background .25s,border-color .25s,color .25s}
 #legs li i{font:normal 600 11px var(--body);width:15px;color:rgba(255,255,255,.55);flex:none}
 #legs li span{display:block;min-width:0}
-#legs li em{display:block;font-style:normal;font-size:10.5px;opacity:.72}
-#legs li{line-height:1.12}
+#legs li em{display:block;font-style:normal;font-size:10px;opacity:.72}
+#legs li{line-height:1.08}
 #legs li.on{background:rgba(229,38,47,.2);border-color:var(--red);color:#fff}
 #legs li.on i{color:#fff}
-@media(min-width:900px){body.rsd #txt{left:auto;width:410px;right:max(70px,env(safe-area-inset-right,0px))}body.rsd .s{text-align:left}.s p{font-size:18px}#txt{max-width:410px}.s h2{font-size:clamp(40px,5vw,66px)}#legs{font-size:13.5px}#legs li{padding:3px 10px}#cap{font-size:14px;max-width:260px}}
-@media(max-height:560px) and (orientation:landscape){.s h2{font-size:34px;margin:2px 0 6px}.s p{font-size:14px}.s small{font-size:13px}#txt{bottom:calc(env(safe-area-inset-bottom,0px) + 28px);max-width:380px}#legs{display:none}#logo{height:min(24vh,110px)}body.rsd #txt{left:210px;right:64px;width:auto;max-width:none}}
+@media(min-width:900px){.s p{font-size:15px}.s small{font-size:14px}.s h2{font-size:clamp(30px,3.6vw,50px)}.s.cv h2{font-size:clamp(40px,5vw,72px)}.tp{max-width:330px}body.msm .tp{padding-right:0}#txt{max-width:430px}body.rsd #txt{left:auto;width:410px;right:max(70px,env(safe-area-inset-right,0px))}body.rsd .s{text-align:left}#legs{font-size:13.5px}#legs li{padding:3px 10px}#cap{font-size:14px;max-width:260px}}
+@media(max-height:560px) and (orientation:landscape){.s h2{font-size:26px}.s.cv h2{font-size:34px}.s p{font-size:12px;line-height:1.3}.s small{font-size:11px}#txt{max-width:300px}#legs{display:none}.tp{max-width:240px}#logo{height:min(24vh,110px)}body.rsd #txt{left:210px;right:64px;width:auto;max-width:none}}
 @media(prefers-reduced-motion:reduce){.s,#logo,#mapw,#cap,#legs{transition:none}.mr{animation:none}}
 </style>
 </head>
@@ -90,28 +95,26 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);color:var(-
 <div id="bar"></div>
 <script>
 /* imagens: cf = largura do carro como fração da foto */
-const D={c:{u:'img/c-p.webp',w:1449,h:1906,cf:.5},r3:{u:'img/r3-p.webp',w:1800,h:2368,cf:.52},f:{u:'img/f-p.webp',w:1800,h:2369,cf:.38},r:{u:'img/r-p.webp',w:1800,h:2367,cf:.42}};
-/* texto de cada parada: [tipo, título, parágrafos...] */
+const D={
+c:{p:{u:'img/c-p.webp',w:928,h:1906,cf:.73,fy:.49},l:{u:'img/c-l.webp',w:2400,h:1749,cf:.465,fy:.52}},
+r3:{p:{u:'img/r3-p.webp',w:1500,h:3083,cf:.79,fy:.49},l:{u:'img/r3-l.webp',w:3200,h:2333,cf:.505,fy:.52}},
+f:{p:{u:'img/f-p.webp',w:1500,h:3086,cf:.57,fy:.46},l:{u:'img/f-l.webp',w:3178,h:2317,cf:.365,fy:.46}},
+r:{p:{u:'img/r-p.webp',w:1500,h:3083,cf:.62,fy:.48},l:{u:'img/r-l.webp',w:3200,h:2331,cf:.395,fy:.495}}};
+/* texto de cada página: topo e base (acima e abaixo do carro) */
 const T=[
-["28 de abril a 11 de maio de 2027","Hybrid Cross Country","Da Inglaterra ao Deserto do Saara a bordo de um Golf R MK7."],
-["A expedição","Do Brasil ao Saara","A viagem sai do Brasil e segue para a Europa. Lá, um Golf MK7 é comprado e modificado. Depois, parte a expedição da Europa para a África."],
-["O carro","Golf R MK7","Um VW Golf 2015 R MK7, manual, de 2 portas. Com tração integral, é o carro certo para cortar com tranquilidade das estradas europeias às dunas do Deserto do Saara."],
-["Modificações leves","Preparado para o rally","Layout vintage de rally inspirado no Gol Botolli, rodas Oz Racing Rally 18\", pneus Michelin Pilot Sport All Season 4, lift de suspensão B2BFab, lameiras Rally Armor e iluminação para conquistar a noite."],
-["O desafio","VW Golf Challenge","Apresentado pela Boring Things, é o primeiro rally beneficente não competitivo. Cada equipe leva material escolar, brinquedos ou roupas, que serão doados a crianças de algumas das regiões mais carentes do país.","São 2.000 km pelo Marrocos, um desafio possível para os modelos da Volkswagen."],
-["Edição inesperada","Unexpected Edition","Após 14 anos de VW Golf Challenge no Marrocos, a edição de 2027 é especial. Com a equipe Podcars (Carles, David e Uri), reúne 10 vagas para duplas com o próprio Golf.","De 1º a 8 de maio, mais de 2.000 km das montanhas do Atlas às dunas do deserto. Com piqueniques coletivos, pistolas de água e fantasia."],
-["Roteiro","Do Big Ben ao Saara","São 5.188 km rodados em 13 dias de pura aventura, de 28 de abril a 11 de maio de 2027."],
-["Depois da aventura","Rumo ao Brasil","Ao fim da expedição, o carro será exportado da Europa para o Brasil via Guiana.","go"]
+{cv:1,bt:[["28 de abril a 11 de maio de 2027","Hybrid Cross Country","Da Inglaterra ao Deserto do Saara a bordo de um Golf R MK7."]]},
+{tp:[["A expedição","Do Brasil ao Saara","A viagem sai do Brasil e segue para a Europa. Lá, um Golf MK7 é comprado e modificado. Depois, parte a expedição da Europa para a África."]],
+ bt:[["O carro","Golf R MK7","Um VW Golf 2015 R MK7, manual, de 2 portas. Com tração integral, é o carro certo para cortar das estradas europeias às dunas do Saara.","Modificações leves: layout vintage de rally inspirado no Gol Botolli, rodas Oz Racing Rally 18\", pneus Michelin Pilot Sport All Season 4, lift de suspensão B2BFab, lameiras Rally Armor e iluminação para conquistar a noite."]]},
+{tp:[["O desafio","VW Golf Challenge","Apresentado pela Boring Things, é o primeiro rally beneficente não competitivo. Cada equipe leva material escolar, brinquedos ou roupas, doados a crianças de algumas das regiões mais carentes do país."]],
+ bt:[["Edição inesperada","Unexpected Edition","Após 14 anos de VW Golf Challenge no Marrocos, a edição de 2027 é especial, com a equipe Podcars (Carles, David e Uri) e 10 vagas para duplas com o próprio Golf.","De 1º a 8 de maio, mais de 2.000 km das montanhas do Atlas às dunas, com piqueniques coletivos, pistolas de água e fantasia."]]},
+{bt:[["Roteiro","Do Big Ben ao Saara","São 5.188 km rodados em 13 dias de pura aventura, de 28 de abril a 11 de maio de 2027.","Ao fim da expedição, o carro será exportado da Europa para o Brasil via Guiana.","go"]]}
 ];
-/* paradas: i=foto, zp/zl=largura do carro na tela (fração, celular em pé / horizontal), ayp/ayl=altura do carro, axl=posição horizontal na horizontal, fx/fy=foco, map=0 sem mapa, 1 mapa pequeno, 2 mapa grande, logo=0/1/2 */
+/* paradas: i=foto, zp/zl=largura do carro na tela (fração, celular em pé / horizontal), ayp/ayl=altura do carro, axl=posição horizontal na horizontal, map=0 sem mapa, 1 pequeno, 2 grande */
 const S=[
-{i:'c',zp:.8,zl:.54,ayp:.5,ayl:.62,axl:.6,map:0,logo:1},
-{i:'r3',zp:.9,zl:.62,ayp:.4,ayl:.48,axl:.6,map:1},
-{i:'f',zp:.62,zl:.46,ayp:.4,ayl:.47,axl:.6,map:1},
-{i:'c',zp:1.7,zl:1.15,fx:.52,fy:.55,ayp:.4,ayl:.47,axl:.6,map:1},
-{i:'r',zp:.78,zl:.52,ayp:.4,ayl:.5,axl:.6,map:1},
-{i:'f',zp:.82,zl:.58,ayp:.4,ayl:.5,axl:.6,map:1},
-{i:'r3',zp:.74,zl:.42,ayp:.66,ayl:.44,axl:.77,map:2},
-{i:'r',zp:.8,zl:.56,ayp:.45,ayl:.5,axl:.6,map:0,logo:2}
+{i:'c',zp:.84,zl:.5,ayp:.5,ayl:.6,axl:.6,map:0,logo:1},
+{i:'r3',zp:.84,zl:.5,ayp:.44,ayl:.54,axl:.6,map:1},
+{i:'f',zp:.58,zl:.36,ayp:.5,ayl:.54,axl:.6,map:1},
+{i:'r',zp:.58,zl:.44,ayp:.55,ayl:.5,axl:.77,map:2}
 ];
 /* percurso: [de, para, km, tempo, pontos intermediários] */
 const C={"Londres": [227.4, 42.1], "Paris": [277.0, 125.0], "Madrid": [155.9, 362.8], "Algeciras": [120.9, 471.8], "Ifrane": [127.9, 535.6], "Erfaud": [145.0, 585.2], "Ouzina Desert": [147.6, 589.2], "Erg Chebbi": [149.8, 593.0], "Tinghir": [119.4, 583.3], "Ouarzazate": [91.7, 597.2], "Marrakesh": [70.4, 580.5], "Lisboa": [47.2, 406.8]};const V={"Tanger": [120.0, 478.0], "Rabat": [93.2, 523.6]};
@@ -126,17 +129,22 @@ const pt=n=>C[n]||V[n];
 const ST=[];S.forEach((s,n)=>{ST.push({k:'hold',a:n,d:1.1});if(n<S.length-1)ST.push({k:'move',a:n,b:n+1,d:S[n].i===S[n+1].i?1.5:1.4})});
 let TOT=0;const st0=[];ST.forEach(s=>{st0.push(TOT);TOT+=s.d});
 const stage=document.getElementById('stage'),txt=document.getElementById('txt'),dots=document.getElementById('dots');
-const L={};let W=innerWidth,H=innerHeight;
-for(const k in D){const v=D[k],ly=document.createElement('div');ly.className='ly';
- const mn=new Image();mn.className='mn';mn.alt='';mn.decoding='async';mn.src=v.u;mn.style.width=v.w+'px';mn.style.height=v.h+'px';
- ly.appendChild(mn);stage.appendChild(ly);L[k]={ly,mn,w:v.w,h:v.h,cf:v.cf}}
+const L={};let W=innerWidth,H=innerHeight,VAR=W<H?'p':'l';
+for(const k in D){const ly=document.createElement('div');ly.className='ly';
+ const mn=new Image();mn.className='mn';mn.alt='';mn.decoding='async';
+ ly.appendChild(mn);stage.appendChild(ly);L[k]={ly,mn,cu:''}}
+function setVar(){VAR=W<H?'p':'l';
+ for(const k in L){const v=D[k][VAR],l=L[k];l.w=v.w;l.h=v.h;l.cf=v.cf;l.fy=v.fy;
+  if(l.cu!==v.u){l.cu=v.u;l.mn.src=v.u;if(l.mn.decode)l.mn.decode().catch(()=>{})}
+  l.mn.style.width=v.w+'px';l.mn.style.height=v.h+'px'}}
+setVar();
 const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 const lerp=(a,b,t)=>a+(b-a)*t;
 /* câmera de uma parada */
 function cam(n){
  const s=S[n],l=L[s.i],port=W<H,asp=l.w/l.h;
  const z=port?s.zp:s.zl;let sw=Math.max(z*W/l.cf,W*1.03);
- const fx=s.fx==null?.5:s.fx,fy=s.fy==null?.495:s.fy;
+ const fx=.5,fy=l.fy;
  let ax=port?W/2:W*(s.axl==null?.6:s.axl),ay=H*(port?s.ayp:s.ayl);
  const h=sw/asp;
  ax=Math.min(Math.max(ax,W-(1-fx)*sw),fx*sw);ay=Math.max(ay,H-(1-fy)*h);
@@ -167,15 +175,18 @@ function setAct(a){if(a===shown)return;shown=a;
  sEls.forEach((e,j)=>e.classList.toggle('on',j===a));
  dEls.forEach((e,j)=>e.classList.toggle('on',j===a));
  document.getElementById('ct').textContent=(a+1)+' de '+S.length;
- const s=S[a];document.body.classList.toggle('rsd',s.map===2);logoEl.className=s.logo===1?'on':s.logo===2?'on end':'';
+ const s=S[a];document.body.classList.toggle('rsd',s.map===2);document.body.classList.toggle('msm',s.map===1);logoEl.className=s.logo===1?'on':'';
  setMap(s.map||0)}
 /* textos e bolinhas */
-T.forEach((s,i)=>{
- const d=document.createElement('div');d.className='s';
- const go=s[s.length-1]==='go',ps=s.slice(2,go?-1:undefined);
- d.innerHTML='<small></small><h2></h2>'+ps.map(()=>'<p></p>').join('')+(go?'<a class="go" href="/">Ver a garagem</a>':'');
- d.children[0].textContent=s[0];d.children[1].textContent=s[1];ps.forEach((p,k)=>d.children[2+k].textContent=p);txt.appendChild(d);
- const b=document.createElement('button');b.setAttribute('aria-label',s[1]);
+T.forEach((pg,i)=>{
+ const d=document.createElement('div');d.className='s'+(pg.cv?' cv':'');
+ ['tp','bt'].forEach(pos=>{const b=document.createElement('div');b.className=pos;
+  (pg[pos]||[]).forEach(s=>{const go=s[s.length-1]==='go',ps=s.slice(2,go?-1:undefined);
+   const w=document.createElement('div');w.innerHTML='<small></small><h2></h2>'+ps.map(()=>'<p></p>').join('')+(go?'<a class="go" href="/">Ver a garagem</a>':'');
+   w.children[0].textContent=s[0];w.children[1].textContent=s[1];ps.forEach((p,k)=>w.children[2+k].textContent=p);b.appendChild(w)});
+  d.appendChild(b)});
+ txt.appendChild(d);
+ const b=document.createElement('button');b.setAttribute('aria-label',pg.tp?pg.tp[0][1]:pg.bt[0][1]);
  const j=ST.findIndex(x=>x.k==='hold'&&x.a===i);
  b.onclick=()=>{tw=null;pendDir=0;goTo(st0[j],true)};dots.appendChild(b);
 });
@@ -229,15 +240,15 @@ function capHTML(){
 let Wb=200,Hb=400,smW=70;
 function layoutMap(){
  const port=W<H,sa=parseFloat(getComputedStyle(document.documentElement).paddingTop)||0;
- Wb=port?Math.min(.235*H,.5*W-24):(H<560?.42*H:Math.min(.385*H,330));Hb=Wb*MH/320;smW=port?64:90;
+ Wb=port?Math.min(.21*H,.5*W-24):(H<560?.42*H:Math.min(.385*H,330));Hb=Wb*MH/320;smW=port?60:84;
  mapw.style.width=Wb+'px';mapw.style.height=Hb+'px';
- const k=smW/Wb,left=Math.max(16,0)+0;
- mapw.style.transform=mapState===2?'scale(1)':'scale('+k.toFixed(4)+')';
- mapw.style.transformOrigin='0 0';
- const top=sa+(port?58:64),lx=parseFloat(getComputedStyle(mapw).left)||16;
- const capTop=mapState===2?top+Hb+8:top+Hb*k+6;
- capEl.style.left=lx+'px';capEl.style.top=capTop+'px';capEl.style.maxWidth=(mapState===2?Wb:Math.max(smW+40,110))+'px';
- const lw=Math.max(90,(port?W-lx-Wb-14-46:210));
+ const k=smW/Wb,lx=16,top=sa+(port?58:64),tx=Math.max(0,W-16-smW-lx);
+ mapw.style.left=lx+'px';mapw.style.top=top+'px';
+ mapw.style.transform=mapState===2?'translate(0,0) scale(1)':'translate('+tx.toFixed(1)+'px,0) scale('+k.toFixed(4)+')';
+ if(mapState===2){capEl.style.left=lx+'px';capEl.style.right='auto';capEl.style.textAlign='left';capEl.style.top=(top+Hb+8)+'px';capEl.style.maxWidth=Wb+'px'}
+ else{capEl.style.left='auto';capEl.style.right='16px';capEl.style.textAlign='right';capEl.style.top=(top+Hb*k+5)+'px';capEl.style.maxWidth='120px'}
+ capEl.style.display=(mapState===2&&port)?'none':'';
+ const lw=port?Math.max(90,W-lx-Wb-14-46):210;
  legsEl.style.left=(port?lx+Wb+10:W-70-210)+'px';legsEl.style.top=top+'px';legsEl.style.width=lw+'px'}
 function setMap(m){
  mapState=m;
@@ -245,7 +256,7 @@ function setMap(m){
  capEl.classList.toggle('on',m>0);legsEl.classList.toggle('on',m===2);
  layoutMap();if(m===2)loopT=0;capHTML()}
 /* tamanho */
-addEventListener('resize',()=>{W=innerWidth;H=innerHeight;layoutMap();frame(cx())});
+addEventListener('resize',()=>{W=innerWidth;H=innerHeight;setVar();layoutMap();shown=-1;frame(cx())});
 /* ===== navegação por gesto: um deslize para cima (ou giro do scroll, ou seta) leva ao passo seguinte; ~0,5 s por giro ===== */
 let X=0,tw=null,pendDir=0;
 const HS=[];ST.forEach((s,j)=>{if(s.k==='hold')HS.push(st0[j])});
