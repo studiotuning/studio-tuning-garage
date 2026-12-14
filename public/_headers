@@ -8,3 +8,5 @@
   Cache-Control: public, max-age=86400
 /*
   X-Content-Type-Options: nosniff
+/hybrid-cross-country/*
+  X-Robots-Tag: noindex, nofollow
