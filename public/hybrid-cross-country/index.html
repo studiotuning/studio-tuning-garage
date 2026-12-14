@@ -12,8 +12,8 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);color:var(--fg);font-family:var(--body);overscroll-behavior:none;touch-action:none}
 #stage{position:fixed;inset:0;overflow:hidden;background:#0d2133}
-.ly{position:absolute;inset:0;opacity:0;overflow:hidden}
-.ly .mn{position:absolute;left:0;top:0;transform-origin:0 0}
+.ly{position:absolute;inset:0;opacity:0;overflow:hidden;will-change:opacity}
+.ly .mn{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;backface-visibility:hidden}
 .shade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(6,8,12,.6),transparent 18%)}
 .shade::before{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,8,12,.92) 0%,rgba(6,8,12,.6) 30%,transparent 58%);transition:opacity .5s}
 
@@ -104,10 +104,10 @@ body.msm .tp{padding-right:76px}
 <script>
 /* imagens: cf = largura do carro como fração da foto */
 const D={
-c:{p:{u:'img/c-p.webp',w:1900,h:3672,cf:0.505,fy:0.505},l:{u:'img/c-lp.webp',w:4480,h:2333,cf:0.3321,fy:.52}},
-r3:{p:{u:'img/r3-p.webp',w:1900,h:3671,cf:0.549,fy:0.505},l:{u:'img/r3-lp.webp',w:4480,h:2333,cf:0.3607,fy:.52}},
-f:{p:{u:'img/f-p.webp',w:1900,h:3674,cf:0.397,fy:0.48},l:{u:'img/f-lp.webp',w:4448,h:2317,cf:0.2607,fy:.46}},
-r:{p:{u:'img/r-p.webp',w:1900,h:3671,cf:0.429,fy:0.4925},l:{u:'img/r-lp.webp',w:4480,h:2331,cf:0.2821,fy:.495}}};
+c:{p:{u:'img/c-p.webp',w:1400,h:2706,cf:0.505,fy:0.505},l:{u:'img/c-lp.webp',w:4480,h:2333,cf:0.3321,fy:.52}},
+r3:{p:{u:'img/r3-p.webp',w:1400,h:2705,cf:0.549,fy:0.505},l:{u:'img/r3-lp.webp',w:4480,h:2333,cf:0.3607,fy:.52}},
+f:{p:{u:'img/f-p.webp',w:1400,h:2707,cf:0.397,fy:0.48},l:{u:'img/f-lp.webp',w:4448,h:2317,cf:0.2607,fy:.46}},
+r:{p:{u:'img/r-p.webp',w:1400,h:2705,cf:0.429,fy:0.4925},l:{u:'img/r-lp.webp',w:4480,h:2331,cf:0.2821,fy:.495}}};
 /* texto de cada página: topo e base (acima e abaixo do carro) */
 const T=[
 {cv:1,bt:[["28 de abril a 11 de maio de 2027","Hybrid Cross Country","Da Inglaterra ao Deserto do Saara a bordo de um Golf R MK7."]]},
@@ -160,8 +160,8 @@ function cam(n){
 function put(c,sw,fx,fy,ax,ay,op,bl,z){
  const l=L[c.i],sc=sw/l.w,h=l.h*sc;
  l.mn.style.transform='translate('+(ax-fx*sw).toFixed(1)+'px,'+(ay-fy*h).toFixed(1)+'px) scale('+sc.toFixed(4)+')';
- l.ly.style.opacity=op;l.ly.style.zIndex=z;l.ly.style.filter=bl>.3?'blur('+bl.toFixed(1)+'px)':'none'}
-let breath=1;
+ l.ly.style.opacity=op;l.ly.style.zIndex=z;l.ly.style.filter=(bl>.3&&W>=900)?'blur('+bl.toFixed(1)+'px)':'none'}
+let breath=1,lastX=-1;
 function frame(Tt){
  for(const k in L)L[k].ly.style.opacity=0;
  let i=0;while(i<ST.length-1&&Tt>=st0[i]+ST[i].d)i++;
@@ -264,7 +264,7 @@ function setMap(m){
  capEl.classList.toggle('on',m>0);legsEl.classList.toggle('on',m===2);
  layoutMap();if(m===2)loopT=0;capHTML()}
 /* tamanho */
-addEventListener('resize',()=>{W=innerWidth;H=innerHeight;setVar();layoutMap();shown=-1;frame(cx())});
+addEventListener('resize',()=>{W=innerWidth;H=innerHeight;setVar();layoutMap();shown=-1;frame(cx());lastX=X});
 /* ===== navegação por gesto: um deslize para cima (ou giro do scroll, ou seta) leva ao passo seguinte; ~0,5 s por giro ===== */
 let X=0,tw=null,pendDir=0;
 const HS=[];ST.forEach((s,j)=>{if(s.k==='hold')HS.push(st0[j])});
@@ -328,8 +328,8 @@ let last=performance.now();
 function tick(now){now=now||performance.now();const dt=Math.min(.1,(now-last)/1000);last=now;
  tweenStep(now);autoStep(now);
  loopT+=dt;if(loopT>loopDur)loopT=0;
- breath=1+.012*Math.sin(now/2200);
- frame(X);drawMap(loopT);
+ breath=W>=900?1+.012*Math.sin(now/2200):1;
+ if(W>=900||X!==lastX){frame(X);lastX=X}if(mapState>0)drawMap(loopT);
  document.getElementById('bar').style.width=(X/TOT*100)+'%';
  document.getElementById('hint').style.opacity=X<.2?1:0;
  requestAnimationFrame(tick)}
