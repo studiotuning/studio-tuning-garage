@@ -16,7 +16,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);color:var(-
 .ly .mn{position:absolute;left:0;top:0;transform-origin:0 0}
 .shade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(6,8,12,.6),transparent 18%)}
 .shade::before{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,8,12,.92) 0%,rgba(6,8,12,.6) 30%,transparent 58%);transition:opacity .5s}
-body.ns .shade::before{opacity:0}
+
 .hud{position:fixed;left:0;right:0;pointer-events:none;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));font-size:15px;color:var(--mut);z-index:5}
 .top{top:calc(env(safe-area-inset-top,0px) + 14px);display:flex;justify-content:space-between;align-items:center;gap:16px}
 .top a{pointer-events:auto;color:var(--fg);text-decoration:none;font-weight:600}
@@ -83,7 +83,7 @@ body.msm .tp{padding-right:76px}
 #legs li{line-height:1.08}
 #legs li.on{background:rgba(229,38,47,.2);border-color:var(--red);color:#fff}
 #legs li.on i{color:#fff}
-@media(min-width:900px){.s.cv{justify-content:center}.s.cv .bt{max-width:430px}.s p{font-size:15px}.s small{font-size:14px}.s h2{font-size:clamp(30px,3.6vw,50px)}.s.cv h2{font-size:clamp(40px,5vw,72px)}.tp{max-width:330px}body.msm .tp{padding-right:0}#txt{max-width:430px}body.rsd #txt{left:auto;width:410px;right:max(70px,env(safe-area-inset-right,0px))}body.rsd .s{text-align:left}#legs{font-size:13.5px}#legs li{padding:3px 10px}#cap{font-size:14px;max-width:260px}}
+@media(min-width:900px){.shade::before{background:linear-gradient(0deg,rgba(6,8,12,.55) 0%,rgba(6,8,12,.22) 22%,transparent 46%)}.s.cv{justify-content:center}.s.cv .bt{max-width:430px}.s p{font-size:15px}.s small{font-size:14px}.s h2{font-size:clamp(30px,3.6vw,50px)}.s.cv h2{font-size:clamp(40px,5vw,72px)}.tp{max-width:330px}body.msm .tp{padding-right:0}#txt{max-width:430px}body.rsd #txt{left:auto;width:410px;right:max(70px,env(safe-area-inset-right,0px))}body.rsd .s{text-align:left}#legs{font-size:13.5px}#legs li{padding:3px 10px}#cap{font-size:14px;max-width:260px}}
 @media(max-height:560px) and (orientation:landscape){.s h2{font-size:26px}.s.cv h2{font-size:34px}.s p{font-size:12px;line-height:1.3}.s small{font-size:11px}#txt{max-width:300px}#legs{display:none}.tp{max-width:240px}#logo{height:min(24vh,110px)}body.rsd #txt{left:210px;right:64px;width:auto;max-width:none}}
 @media(prefers-reduced-motion:reduce){.s,#logo,#mapw,#cap,#legs{transition:none}.mr{animation:none}}
 </style>
@@ -183,7 +183,7 @@ function setAct(a){if(a===shown)return;shown=a;
  sEls.forEach((e,j)=>e.classList.toggle('on',j===a));
  dEls.forEach((e,j)=>e.classList.toggle('on',j===a));
  document.getElementById('ct').textContent=(a+1)+' de '+S.length;
- const s=S[a];document.body.classList.toggle('rsd',s.map===2);document.body.classList.toggle('msm',s.map===1);document.body.classList.toggle('ns',!!s.logo&&W>=900&&W>=H);logoEl.className=s.logo===1?'on':'';
+ const s=S[a];document.body.classList.toggle('rsd',s.map===2);document.body.classList.toggle('msm',s.map===1);logoEl.className=s.logo===1?'on':'';
  setMap(s.map||0)}
 /* textos e bolinhas */
 T.forEach((pg,i)=>{
