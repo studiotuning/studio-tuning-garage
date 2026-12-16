@@ -10,3 +10,5 @@
   X-Content-Type-Options: nosniff
 /hybrid-cross-country/*
   X-Robots-Tag: noindex, nofollow
+/audi-teste/*
+  X-Robots-Tag: noindex, nofollow
