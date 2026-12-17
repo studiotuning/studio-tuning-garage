@@ -80,7 +80,7 @@ function base(a,b,q){
 // vídeo com desfoque de movimento: várias amostras de frames somadas + rastro horizontal (igual à página da Audi)
 function vid(fpos,R,dx){
   var s=vw/W,hh=H*s,dy=vh/2-CAR_Y*s;
-  var O=R<.3?[0]:R<1.2?[0,-1,1]:R<2.2?[0,-1,1,-.5,.5]:[0,-1,1,-2/3,2/3,-1/3,1/3];
+  var O=R<.2?[0]:R<.8?[0,-1,1]:R<1.6?[0,-1,1,-.5,.5]:[0,-1,1,-.8,.8,-.6,.6,-.4,.4,-.2,.2];
   cx2.clearRect(0,0,vw,vh);
   for(var k=0;k<O.length;k++){
     var i=Math.max(0,Math.min(N-1,Math.round(fpos+O[k]*R)));
@@ -104,8 +104,8 @@ function tick(){
     var ee=u+(sm(0,1,u)-u)*.5,bs=Math.pow(Math.sin(Math.PI*u),.8);
     base(from,to,sm(.3,.7,t));
     var fpos=(dir>0?ee:1-ee)*(N-1);
-    vid(fpos,4.2*bs,14*bs);
-    vc.style.filter=bs*3.2>.3?"blur("+(3.2*bs).toFixed(1)+"px)":"none";
+    vid(fpos,2.2*bs,22*bs);
+    vc.style.filter=bs*2>.3?"blur("+(2*bs).toFixed(1)+"px)":"none";
     vc.style.opacity=t<pa?sm(0,pa,t):t>pb?1-sm(pb,1,t):1;
     vOn=true;
     if(t>=1){anim=false;step=to;label();draw();if(autoOn)scheduleAuto()}
