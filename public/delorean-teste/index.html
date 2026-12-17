@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Teste da órbita · DeLorean</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#090b10;--fg:#f5f4f0;--mut:#a3a6b3;--red:#e5262f}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--ink);color:var(--fg);font-family:Barlow,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.top{position:fixed;left:0;right:0;top:0;padding:calc(14px + env(safe-area-inset-top)) 18px 0;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;z-index:3;background:linear-gradient(#090b10cc,#090b1000);height:110px}
+.top b{font:400 22px/1 Anton,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.top span{font-weight:600;font-size:13px;letter-spacing:.08em;color:var(--mut);text-transform:uppercase;padding-top:4px}
+.hud{position:fixed;left:0;right:0;bottom:0;padding:0 16px calc(18px + env(safe-area-inset-bottom));z-index:3;display:flex;flex-direction:column;align-items:center;gap:12px;background:linear-gradient(#090b1000,#090b10d0 60%)}
+.lab{font:400 clamp(30px,5vw,56px)/1 Anton,sans-serif;text-transform:uppercase;letter-spacing:.01em;text-align:center}
+.lab i{font-style:normal;color:var(--red)}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+button{font:600 15px/1 Barlow,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--fg);background:#ffffff14;border:1px solid #ffffff30;padding:12px 16px;cursor:pointer;touch-action:manipulation}
+button.on,button:active{background:var(--red);border-color:var(--red)}
+button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+#load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--ink);z-index:9;font:400 40px Anton,sans-serif;letter-spacing:.06em;transition:opacity .4s}
+#load.off{opacity:0;pointer-events:none}
+.hint{font-size:13px;color:var(--mut);letter-spacing:.04em}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="top"><b>Studio Tuning Garage</b><span>Teste · órbita DeLorean</span></div>
+<div class="hud">
+  <div class="lab" id="lab">1 / 2 · Frente</div>
+  <div class="row">
+    <button id="prev" aria-label="Voltar">◀ Voltar</button>
+    <button id="next" aria-label="Girar">Girar ▶</button>
+    <button id="auto" aria-pressed="false">Auto</button>
+    <button data-d="1.2">1,2 s</button><button data-d="1.8" class="on">1,8 s</button><button data-d="2.6">2,6 s</button>
+  </div>
+  <div class="hint">Deslize para cima/baixo, role o mouse ou use as setas</div>
+</div>
+<div id="load">0%</div>
+<script>
+(function(){
+"use strict";
+var N=73,W=1080,H=800,CAR_Y=400;
+var STILL=["still1.webp","still3.webp"],NAMES=["Frente","3/4 frontal"];
+var cv=document.getElementById("c"),cx=cv.getContext("2d",{alpha:false});
+var frames=new Array(N),stills=[null,null],loaded=0,ready=false;
+var vw=0,vh=0,dpr=1;
+var pos=0,from=0,to=0,t0=0,dur=1.8,anim=false,step=0,autoOn=false,autoTimer=0,lockUntil=0;
+var lab=document.getElementById("lab"),load=document.getElementById("load");
+function pad(n){return (n<10?"0":"")+n}
+function ld(src){return fetch(src).then(function(r){return r.blob()}).then(function(b){return createImageBitmap(b)})}
+function prog(){loaded++;load.textContent=Math.round(loaded/(N+2)*100)+"%"}
+var jobs=[ld(STILL[0]).then(function(b){stills[0]=b;prog()}),ld(STILL[1]).then(function(b){stills[1]=b;prog()})];
+for(var i=0;i<N;i++)(function(i){jobs.push(ld("frames/"+pad(i)+".webp").then(function(b){frames[i]=b;prog()}))})(i);
+Promise.all(jobs).then(function(){ready=true;load.classList.add("off");resize();draw()});
+function resize(){dpr=Math.min(2,window.devicePixelRatio||1);vw=innerWidth;vh=innerHeight;cv.width=Math.round(vw*dpr);cv.height=Math.round(vh*dpr);cx.setTransform(dpr,0,0,dpr,0,0);draw()}
+addEventListener("resize",resize);
+// speed ramp: devagar, rápido no meio, devagar no fim
+function ramp(u){return u<.5?.5*Math.pow(2*u,2.3):1-.5*Math.pow(2-2*u,2.3)}
+function paint(img,alpha){
+  var s=vw/W,hh=H*s,dy=vh/2-CAR_Y*s;
+  if(alpha<1)cx.globalAlpha=alpha;
+  cx.drawImage(img,0,dy,vw,hh);
+  if(dy>0)cx.drawImage(img,0,0,img.width,1,0,0,vw,dy+1);
+  var bot=dy+hh;if(bot<vh)cx.drawImage(img,0,img.height-1,img.width,1,0,bot-1,vw,vh-bot+1);
+  cx.globalAlpha=1;
+}
+function draw(){
+  if(!ready)return;
+  cx.fillStyle="#090b10";cx.fillRect(0,0,vw,vh);
+  if(!anim){paint(stills[step],1);return}
+  var f=pos*(N-1),i=Math.floor(f),t=f-i;
+  if(i>=N-1){paint(frames[N-1],1);return}
+  paint(frames[i],1);if(t>.02)paint(frames[i+1],t);
+}
+function tick(now){
+  if(anim){
+    var u=Math.max(0,Math.min(1,(performance.now()-t0)/(dur*1000)));
+    pos=from+(to-from)*ramp(u);
+    if(u>=1){anim=false;step=to>.5?1:0;pos=to;label();if(autoOn)scheduleAuto()}
+    draw();
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+function label(){lab.innerHTML=(step+1)+" / 2 · <i>"+NAMES[step]+"</i>"}
+function go(dir){
+  if(!ready||anim)return;
+  var target=dir>0?1:0;if(target===step)return;
+  from=step;to=target;anim=true;t0=performance.now();
+  lab.innerHTML="<i>·</i> "+NAMES[target]+" <i>·</i>";
+}
+function scheduleAuto(){clearTimeout(autoTimer);autoTimer=setTimeout(function(){if(autoOn)go(step===0?1:-1)},1100)}
+document.getElementById("next").onclick=function(){go(1)};
+document.getElementById("prev").onclick=function(){go(-1)};
+var ab=document.getElementById("auto");
+ab.onclick=function(){autoOn=!autoOn;ab.classList.toggle("on",autoOn);ab.setAttribute("aria-pressed",autoOn);if(autoOn)scheduleAuto();else clearTimeout(autoTimer)};
+Array.prototype.forEach.call(document.querySelectorAll("button[data-d]"),function(b){b.onclick=function(){dur=parseFloat(b.dataset.d);Array.prototype.forEach.call(document.querySelectorAll("button[data-d]"),function(x){x.classList.toggle("on",x===b)})}});
+addEventListener("wheel",function(e){e.preventDefault();if(Math.abs(e.deltaY)<4)return;var n=performance.now();if(n<lockUntil)return;lockUntil=n+250;go(e.deltaY>0?1:-1)},{passive:false});
+addEventListener("keydown",function(e){if(e.key==="ArrowDown"||e.key==="ArrowRight"||e.key==="PageDown"||e.key===" "){e.preventDefault();go(1)}else if(e.key==="ArrowUp"||e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();go(-1)}});
+var ty=null;
+addEventListener("touchstart",function(e){ty=e.touches[0].clientY},{passive:true});
+addEventListener("touchmove",function(e){e.preventDefault()},{passive:false});
+addEventListener("touchend",function(e){if(ty==null)return;var d=ty-e.changedTouches[0].clientY;ty=null;if(Math.abs(d)>36)go(d>0?1:-1)},{passive:true});
+})();
+</script>
+</body>
+</html>
