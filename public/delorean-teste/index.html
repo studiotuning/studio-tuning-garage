@@ -12,6 +12,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:var(--ink);color:var(--fg);font-family:Barlow,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#v{opacity:0;pointer-events:none;will-change:filter,opacity}
 .top{position:fixed;left:0;right:0;top:0;padding:calc(14px + env(safe-area-inset-top)) 18px 0;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;z-index:3;background:linear-gradient(#090b10cc,#090b1000);height:110px}
 .top b{font:400 22px/1 Anton,sans-serif;letter-spacing:.04em;text-transform:uppercase}
 .top span{font-weight:600;font-size:13px;letter-spacing:.08em;color:var(--mut);text-transform:uppercase;padding-top:4px}
@@ -28,7 +29,7 @@ button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
 </style>
 </head>
 <body>
-<canvas id="c"></canvas>
+<canvas id="c"></canvas><canvas id="v"></canvas>
 <div class="top"><b>Studio Tuning Garage</b><span>Teste · órbita DeLorean</span></div>
 <div class="hud">
   <div class="lab" id="lab">1 / 2 · Frente</div>
@@ -36,7 +37,7 @@ button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
     <button id="prev" aria-label="Voltar">◀ Voltar</button>
     <button id="next" aria-label="Girar">Girar ▶</button>
     <button id="auto" aria-pressed="false">Auto</button>
-    <button data-d="1.2">1,2 s</button><button data-d="1.8" class="on">1,8 s</button><button data-d="2.6">2,6 s</button>
+    <button data-d="0.5" class="on">0,5 s</button><button data-d="0.8">0,8 s</button><button data-d="1.2">1,2 s</button>
   </div>
   <div class="hint">Deslize para cima/baixo, role o mouse ou use as setas</div>
 </div>
@@ -49,7 +50,7 @@ var STILL=["still1.webp","still3.webp"],NAMES=["Frente","3/4 frontal"];
 var cv=document.getElementById("c"),cx=cv.getContext("2d",{alpha:false});
 var frames=new Array(N),stills=[null,null],loaded=0,ready=false;
 var vw=0,vh=0,dpr=1;
-var pos=0,from=0,to=0,t0=0,dur=1.8,anim=false,step=0,autoOn=false,autoTimer=0,lockUntil=0;
+var pos=0,from=0,to=0,t0=0,dur=.5,anim=false,step=0,autoOn=false,autoTimer=0,lockUntil=0;
 var lab=document.getElementById("lab"),load=document.getElementById("load");
 function pad(n){return (n<10?"0":"")+n}
 function ld(src){return fetch(src).then(function(r){return r.blob()}).then(function(b){return createImageBitmap(b)})}
@@ -57,32 +58,57 @@ function prog(){loaded++;load.textContent=Math.round(loaded/(N+2)*100)+"%"}
 var jobs=[ld(STILL[0]).then(function(b){stills[0]=b;prog()}),ld(STILL[1]).then(function(b){stills[1]=b;prog()})];
 for(var i=0;i<N;i++)(function(i){jobs.push(ld("frames/"+pad(i)+".webp").then(function(b){frames[i]=b;prog()}))})(i);
 Promise.all(jobs).then(function(){ready=true;load.classList.add("off");resize();draw()});
-function resize(){dpr=Math.min(2,window.devicePixelRatio||1);vw=innerWidth;vh=innerHeight;cv.width=Math.round(vw*dpr);cv.height=Math.round(vh*dpr);cx.setTransform(dpr,0,0,dpr,0,0);draw()}
+function resize(){dpr=Math.min(2,window.devicePixelRatio||1);vw=innerWidth;vh=innerHeight;cv.width=vc.width=Math.round(vw*dpr);cv.height=vc.height=Math.round(vh*dpr);cx.setTransform(dpr,0,0,dpr,0,0);cx2.setTransform(dpr,0,0,dpr,0,0);draw()}
 addEventListener("resize",resize);
-// speed ramp: devagar, rápido no meio, devagar no fim
-function ramp(u){return u<.5?.5*Math.pow(2*u,2.3):1-.5*Math.pow(2-2*u,2.3)}
-function paint(img,alpha){
+var vc=document.getElementById("v"),cx2=vc.getContext("2d"),dir=1,vOn=false;
+function sm(a,b,x){x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)}
+function paint(ctx,img,alpha,ox,edges){
   var s=vw/W,hh=H*s,dy=vh/2-CAR_Y*s;
-  if(alpha<1)cx.globalAlpha=alpha;
-  cx.drawImage(img,0,dy,vw,hh);
-  if(dy>0)cx.drawImage(img,0,0,img.width,1,0,0,vw,dy+1);
-  var bot=dy+hh;if(bot<vh)cx.drawImage(img,0,img.height-1,img.width,1,0,bot-1,vw,vh-bot+1);
-  cx.globalAlpha=1;
+  ctx.globalAlpha=alpha;
+  ctx.drawImage(img,ox||0,dy,vw,hh);
+  if(edges){
+    if(dy>0)ctx.drawImage(img,0,0,img.width,1,0,0,vw,dy+1);
+    var bot=dy+hh;if(bot<vh)ctx.drawImage(img,0,img.height-1,img.width,1,0,bot-1,vw,vh-bot+1);
+  }
+  ctx.globalAlpha=1;
+}
+function base(a,b,q){
+  cx.fillStyle="#090b10";cx.fillRect(0,0,vw,vh);
+  paint(cx,stills[a],1,0,true);
+  if(b!==a&&q>0)paint(cx,stills[b],q,0,true);
+}
+// vídeo com desfoque de movimento: várias amostras de frames somadas + rastro horizontal (igual à página da Audi)
+function vid(fpos,R,dx){
+  var s=vw/W,hh=H*s,dy=vh/2-CAR_Y*s;
+  var O=R<.3?[0]:R<1.2?[0,-1,1]:R<2.2?[0,-1,1,-.5,.5]:[0,-1,1,-2/3,2/3,-1/3,1/3];
+  cx2.clearRect(0,0,vw,vh);
+  for(var k=0;k<O.length;k++){
+    var i=Math.max(0,Math.min(N-1,Math.round(fpos+O[k]*R)));
+    cx2.globalAlpha=1/(k+1);cx2.drawImage(frames[i],O[k]*dx*s,dy,vw,hh);
+  }
+  cx2.globalAlpha=1;
+  cx2.globalCompositeOperation="destination-in";
+  var g=cx2.createLinearGradient(0,dy,0,dy+hh);
+  g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(.07,"#000");g.addColorStop(.93,"#000");g.addColorStop(1,"rgba(0,0,0,0)");
+  cx2.fillStyle=g;cx2.fillRect(0,0,vw,vh);
+  cx2.globalCompositeOperation="source-over";
 }
 function draw(){
   if(!ready)return;
-  cx.fillStyle="#090b10";cx.fillRect(0,0,vw,vh);
-  if(!anim){paint(stills[step],1);return}
-  var f=pos*(N-1),i=Math.floor(f),t=f-i;
-  if(i>=N-1){paint(frames[N-1],1);return}
-  paint(frames[i],1);if(t>.02)paint(frames[i+1],t);
+  if(!anim){base(step,step,0);if(vOn){vc.style.opacity=0;vc.style.filter="none";vOn=false}}
 }
-function tick(now){
+function tick(){
   if(anim){
-    var u=Math.max(0,Math.min(1,(performance.now()-t0)/(dur*1000)));
-    pos=from+(to-from)*ramp(u);
-    if(u>=1){anim=false;step=to>.5?1:0;pos=to;label();if(autoOn)scheduleAuto()}
-    draw();
+    var t=Math.max(0,Math.min(1,(performance.now()-t0)/(dur*1000)));
+    var pa=.14,pb=.93,u=Math.min(1,Math.max(0,(t-pa)/(pb-pa)));
+    var ee=u+(sm(0,1,u)-u)*.5,bs=Math.pow(Math.sin(Math.PI*u),.8);
+    base(from,to,sm(.3,.7,t));
+    var fpos=(dir>0?ee:1-ee)*(N-1);
+    vid(fpos,4.2*bs,14*bs);
+    vc.style.filter=bs*3.2>.3?"blur("+(3.2*bs).toFixed(1)+"px)":"none";
+    vc.style.opacity=t<pa?sm(0,pa,t):t>pb?1-sm(pb,1,t):1;
+    vOn=true;
+    if(t>=1){anim=false;step=to;label();draw();if(autoOn)scheduleAuto()}
   }
   requestAnimationFrame(tick);
 }
@@ -91,7 +117,7 @@ function label(){lab.innerHTML=(step+1)+" / 2 · <i>"+NAMES[step]+"</i>"}
 function go(dir){
   if(!ready||anim)return;
   var target=dir>0?1:0;if(target===step)return;
-  from=step;to=target;anim=true;t0=performance.now();
+  from=step;to=target;dir=target>step?1:-1;anim=true;t0=performance.now();
   lab.innerHTML="<i>·</i> "+NAMES[target]+" <i>·</i>";
 }
 function scheduleAuto(){clearTimeout(autoTimer);autoTimer=setTimeout(function(){if(autoOn)go(step===0?1:-1)},1100)}
@@ -100,7 +126,7 @@ document.getElementById("prev").onclick=function(){go(-1)};
 var ab=document.getElementById("auto");
 ab.onclick=function(){autoOn=!autoOn;ab.classList.toggle("on",autoOn);ab.setAttribute("aria-pressed",autoOn);if(autoOn)scheduleAuto();else clearTimeout(autoTimer)};
 Array.prototype.forEach.call(document.querySelectorAll("button[data-d]"),function(b){b.onclick=function(){dur=parseFloat(b.dataset.d);Array.prototype.forEach.call(document.querySelectorAll("button[data-d]"),function(x){x.classList.toggle("on",x===b)})}});
-addEventListener("wheel",function(e){e.preventDefault();if(Math.abs(e.deltaY)<4)return;var n=performance.now();if(n<lockUntil)return;lockUntil=n+250;go(e.deltaY>0?1:-1)},{passive:false});
+addEventListener("wheel",function(e){e.preventDefault();if(Math.abs(e.deltaY)<4)return;var n=performance.now();if(n<lockUntil)return;lockUntil=n+350;go(e.deltaY>0?1:-1)},{passive:false});
 addEventListener("keydown",function(e){if(e.key==="ArrowDown"||e.key==="ArrowRight"||e.key==="PageDown"||e.key===" "){e.preventDefault();go(1)}else if(e.key==="ArrowUp"||e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();go(-1)}});
 var ty=null;
 addEventListener("touchstart",function(e){ty=e.touches[0].clientY},{passive:true});
