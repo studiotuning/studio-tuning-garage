@@ -45,7 +45,7 @@ button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
 <script>
 (function(){
 "use strict";
-var N=73,W=1080,H=800,CAR_Y=400;
+var N=73,W=1080,H=1920,CAR_Y=920;
 var STILL=["still1.webp","still3.webp"],NAMES=["Frente","3/4 frontal"];
 var cv=document.getElementById("c"),cx=cv.getContext("2d",{alpha:false});
 var frames=new Array(N),stills=[null,null],loaded=0,ready=false;
@@ -89,7 +89,7 @@ function vid(fpos,R,dx){
   cx2.globalAlpha=1;
   cx2.globalCompositeOperation="destination-in";
   var g=cx2.createLinearGradient(0,dy,0,dy+hh);
-  g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(.07,"#000");g.addColorStop(.93,"#000");g.addColorStop(1,"rgba(0,0,0,0)");
+  g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(.02,"#000");g.addColorStop(.98,"#000");g.addColorStop(1,"rgba(0,0,0,0)");
   cx2.fillStyle=g;cx2.fillRect(0,0,vw,vh);
   cx2.globalCompositeOperation="source-over";
 }
