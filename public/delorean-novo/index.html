@@ -35,7 +35,7 @@ html,body{height:100%;overflow:hidden}
 #txt{position:fixed;left:max(20px,env(safe-area-inset-left,0px));right:64px;bottom:calc(env(safe-area-inset-bottom,0px) + 40px);max-width:560px}
 .s{position:absolute;left:0;bottom:0;right:0;opacity:0;transform:translateY(14px);transition:opacity .4s,transform .4s;pointer-events:none}
 .s.on{opacity:1;transform:none}
-.s small{display:block;color:var(--mut);font-size:15px;font-weight:500}
+.s small{display:block;margin-bottom:6px;color:var(--mut);font-size:15px;font-weight:500}
 .s h2{margin:4px 0 10px;font:400 clamp(44px,9vw,92px)/.94 var(--display);text-transform:uppercase}
 .s p{margin:0;color:var(--mut);font-size:17px;line-height:1.5;max-width:46ch}
 .s a.go{display:inline-block;margin-top:16px;padding:13px 20px;border-radius:3px;background:var(--red);color:#fff;font-weight:600;text-decoration:none}
@@ -68,20 +68,20 @@ html,body{height:100%;overflow:hidden}
 <script>
 const D={"fr": {"p": {"u": "i/fr_p.webp", "w": 1260, "h": 2239}, "l": {"u": "i/fr_l.webp", "w": 1728, "h": 3070}}, "q": {"p": {"u": "i/q_p.webp", "w": 1260, "h": 2240}, "l": {"u": "i/q_l.webp", "w": 1728, "h": 3071}}, "sd": {"p": {"u": "i/sd_p.webp", "w": 1260, "h": 2240}, "l": {"u": "i/sd_l.webp", "w": 1728, "h": 3072}}, "i1": {"p": {"u": "i/i1_p.webp", "w": 1260, "h": 2240}, "l": {"u": "i/i1_l.webp", "w": 1530, "h": 2720}}, "i2": {"p": {"u": "i/i2_p.webp", "w": 1260, "h": 2240}, "l": {"u": "i/i2_l.webp", "w": 1530, "h": 2720}}, "tq": {"p": {"u": "i/tq_p.webp", "w": 1260, "h": 2240}, "l": {"u": "i/tq_l.webp", "w": 1728, "h": 3072}}, "rc": {"p": {"u": "i/rc_p.webp", "w": 1260, "h": 2240}, "l": {"u": "i/rc_l.webp", "w": 1530, "h": 2720}}, "hd": {"p": {"u": "i/hd_p.webp", "w": 1260, "h": 2240}, "l": {"u": "i/hd_l.webp", "w": 1728, "h": 3072}}, "en": {"p": {"u": "i/en_p.webp", "w": 1260, "h": 2240}, "l": {"u": "i/en_l.webp", "w": 1530, "h": 2720}}, "tq2": {"p": {"u": "i/tq2_p.webp", "w": 1260, "h": 2240}, "l": {"u": "i/tq2_l.webp", "w": 1728, "h": 3072}}, "wh": {"p": {"u": "i/wh_p.webp", "w": 1260, "h": 2240}, "l": {"u": "i/wh_l.webp", "w": 1530, "h": 2720}}, "sd3": {"p": {"u": "i/sd3_p.webp", "w": 1260, "h": 2241}, "l": {"u": "i/sd3_l.webp", "w": 1728, "h": 3073}}};
 /* texto de cada parada: [tipo, título, texto] */
-const T=[["DMC-12", "DeLorean AFD", "Anderson Dick, fundador da FuelTech, é apaixonado por De Volta para o Futuro. Nos Estados Unidos, comprou um DMC-12 sem o motor original e decidiu fazer dele o supercarro que o DeLorean nunca foi. O projeto leva a sigla AFD e passou por uma reconstrução completa."],
-["Lataria", "Aço inox, sem pintura", "O aço escovado continua à mostra. A estrutura foi desmontada, o chassi com corrosão foi reparado e a lataria recebeu martelinho de ouro."],
-["Suspensão", "Baixo e firme", "A suspensão é KW regulável, com braços inferiores dianteiros em alumínio e braços traseiros ajustáveis. Na frente, freios Wilwood. O chassi original foi reforçado para segurar a potência extra e reduzir a flexão. Tudo para o carro andar como um esportivo de verdade."],
-["Interior", "Cabine toda preta", "Couro preto e painel em camurça. O quadro de instrumentos é digital, com módulo FuelTech, e reproduz os mostradores vistos nos filmes."],
-["Bancos", "Bancos Recaro", "Bancos Recaro licenciados, em couro preto com inserto pied-de-poule cinza e preto. A soleira da porta mantém o logotipo DMC."],
-["Lateral", "Visual limpo", "Com as portas fechadas, a lateral volta a ficar limpa: aço escovado, rodas de raios finos e a faixa escura percorrendo a carroceria."],
-["Traseira", "O motor foi para trás", "No DMC-12 de fábrica, o motor também ficava atrás: um V6 de 2,8 litros e 132 cv. Ele saiu, e no lugar entrou um V8 Ferrari. Para caber, sobrou cerca de 1 cm de folga no compartimento. A origem do motor é uma Ferrari California que tinha sido batida."],
-["Traseira", "Escape à mostra", "Lanternas vermelhas, placa Georgia com o número FT e o nome DE LOREAN. Embaixo, o escape exclusivo da R Flow, de Sorocaba (SP)."],
-["Motor", "V8 de Ferrari", "O motor agora é um V8 F136 de 4,3 litros aspirado, de uma Ferrari California 2012 batida. De fábrica ele faz 454 cv. O dono fala em mais de 500 cv e espera chegar a 600, sem medição em dinamômetro."],
-["Motor", "Cobertura vermelha", "Sob a tampa, a cobertura vermelha com o cavalinho da Ferrari e a FuelTech FT700 no topo, a central que comanda o motor."],
-["Câmbio", "Câmbio Porsche", "O V8 trabalha com um câmbio Porsche de seis marchas, atrás, com embreagem sob medida feita no Brasil e enviada aos Estados Unidos. O filtro de ar é uma réplica do capacitor de fluxo, a peça da máquina do tempo."],
-["Traseira", "Tampa fechada", "Com a tampa fechada, o DMC-12 volta ao visual de série: janela em venezianas, lanternas vermelhas e escape aparente."],
-["Rodas", "Rodas de raios finos", "Aro 16 na frente e 17 atrás, no desenho das rodas originais, com tampa central AFD e pneus Toyo Proxes R888R. No vidro, o adesivo FuelTech Vision FT."],
-["Estrada", "Feito para rodar", "Estreou no SEMA Show de 2024. Em 2025, Anderson levou o carro de Atlanta a Las Vegas, cerca de 3.200 km, uma semana antes do SEMA, para provar que não é só carro de show. Hoje é usado em passeios curtos, encontros de carros e para andar com os filhos."]];
+const T=[["DMC-12", "DeLorean AFD", "Anderson Dick, fundador da FuelTech, é apaixonado por De Volta para o Futuro. Vivendo nos Estados Unidos, decidiu dar ao DMC-12 o desempenho que o carro nunca teve."],
+["Ponto de partida", "Sem motor, sem câmbio", "O carro foi comprado sem o motor e sem o câmbio. O que parecia um problema virou a chance de fazer um projeto de swap completo, com a assinatura da FuelTech."],
+["Chassi e suspensão", "Base reforçada", "O chassi original foi reforçado para segurar a potência extra. A suspensão é KW regulável, com braços inferiores dianteiros em alumínio, braços traseiros ajustáveis e freios Wilwood na frente."],
+["Painel", "Mostradores dos filmes", "O quadro de instrumentos é digital, com módulo FuelTech, e reproduz os mostradores que aparecem nos filmes da trilogia."],
+["Bancos", "Recaro licenciados", "Os bancos são Recaro, originais licenciados. A eletrônica do carro leva a assinatura da FuelTech, a empresa do Anderson."],
+["Reconstrução", "Aço recuperado", "A carroceria de aço inox tinha corrosão. A estrutura foi toda desmontada, o chassi foi reparado e o aço recuperado com martelinho de ouro."],
+["Motor atrás", "Adeus, V6", "No DMC-12 de fábrica, o motor também ficava atrás: um V6 de 2,8 litros e 132 cv. Ele saiu para dar lugar a um V8 Ferrari, e sobrou cerca de 1 cm de folga no compartimento."],
+["Escape", "Feito em Sorocaba", "O sistema de escape é exclusivo e foi feito no Brasil pela R Flow, de Sorocaba (SP), para este carro."],
+["Motor", "V8 de Ferrari", "Um V8 F136 de 4,3 litros aspirado, de uma Ferrari California 2012 batida. De fábrica ele faz 454 cv. O dono fala em mais de 500 cv e espera chegar a 600, sem medição em dinamômetro."],
+["Injeção", "FuelTech FT700", "A central FuelTech FT700 comanda o motor. A FuelTech é uma empresa brasileira, referência em injeção eletrônica programável."],
+["Câmbio", "Câmbio Porsche", "O V8 trabalha com um câmbio Porsche de seis marchas, com embreagem sob medida feita no Brasil e enviada aos Estados Unidos para o projeto."],
+["Detalhe de cinema", "Capacitor de fluxo", "No lugar do filtro de ar, uma réplica do capacitor de fluxo, a peça da máquina do tempo. O carro é cheio de referências ao filme."],
+["Rodas", "Aro 16 e 17", "Aro 16 na frente e 17 atrás, no desenho das rodas originais do DMC-12, com pneus Toyo Proxes R888R."],
+["Estrada", "Feito para rodar", "Estreou no SEMA Show de 2024. Em 2025, Anderson levou o carro de Atlanta a Las Vegas, cerca de 3.200 km, uma semana antes do SEMA. Hoje é usado em passeios, encontros de carros e para andar com os filhos."]];
 /* paradas: i=foto, fx/fy=ponto de foco (0 a 1), rw=largura da região mostrada (1=carro inteiro) */
 const S=[{i:'fr',zl:0.91,fy:0.5},
 {i:'q'},
@@ -200,7 +200,7 @@ function frame(Tt){
  dEls.forEach((e,j)=>e.classList.toggle('on',j===act));
  document.getElementById('ct').textContent=(act+1)+' de '+T.length;
 }
-const FORCE=new Set([8,10,13]);
+const FORCE=new Set([0,1,2,5,6,8,10,11,13]);
 function splitTxt(t){const m=t.match(/[^.!?]+[.!?]+\s*/g);if(!m||m.length<2||t.length<=200)return null;let best=1,bd=1e9;for(let k=1;k<m.length;k++){const a=m.slice(0,k).join('').length,df=Math.abs(a-t.length*.4);if(df<bd){bd=df;best=k}}return[m.slice(0,best).join('').trim(),m.slice(best).join('').trim()]}
 T.forEach((s,i)=>{
  const d=document.createElement('div');d.className='s';
@@ -213,9 +213,9 @@ T.forEach((s,i)=>{
 });
 const sEls=[...txt.children],dEls=[...dots.children];
 /* textos divididos (celular em pé): a metade de cima termina logo acima do carro e a de baixo começa logo abaixo, por passo */
-const EDGE={"0": [0.347, 0.632], "2": [0.404, 0.567], "6": [0.371, 0.607], "8": [0.412, 0.715], "10": [0.412, 0.715], "13": [0.391, 0.552]};
+const EDGE={"0": [0.347, 0.632], "1": [0.354, 0.621], "2": [0.404, 0.567], "5": [0.404, 0.567], "6": [0.371, 0.607], "8": [0.412, 0.715], "10": [0.412, 0.715], "11": [0.345, 0.597], "13": [0.391, 0.552]};
 const mqSp=matchMedia('(max-width:899px) and (orientation:portrait)');
-function layoutSp(){const Hh=innerHeight,sa=parseFloat(getComputedStyle(document.documentElement).paddingTop)||0;sEls.forEach((e,i)=>{if(!e.classList.contains('sp'))return;const hd=e.querySelector('.hd'),p2=e.querySelector('.p2'),E=EDGE[i];if(!mqSp.matches||!E){hd.style.top='';p2.style.top='';return}hd.style.top=Math.max(sa+58,E[0]*Hh-hd.offsetHeight)+'px';p2.style.top=(E[1]*Hh)+'px'})}
+function layoutSp(){const Hh=innerHeight,sa=parseFloat(getComputedStyle(document.documentElement).paddingTop)||0;sEls.forEach((e,i)=>{if(!e.classList.contains('sp'))return;const hd=e.querySelector('.hd'),p2=e.querySelector('.p2'),E=EDGE[i];if(!mqSp.matches||!E){hd.style.top='';p2.style.top='';return}const g=.035*Hh,t0=sa+58,t1=E[0]*Hh-g,b0=E[1]*Hh+g,b1=Hh-52;hd.style.top=(t0+Math.max(0,(t1-t0-hd.offsetHeight)/2))+'px';p2.style.top=(b0+Math.max(0,(b1-b0-p2.offsetHeight)/2))+'px'})}
 layoutSp();addEventListener('resize',layoutSp);addEventListener('orientationchange',layoutSp);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layoutSp);
 addEventListener('resize',()=>{W=innerWidth;H=LH();setVar()});
 let cur=0,tw=null,queued=null,pendDir=0;
