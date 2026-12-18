@@ -74,8 +74,8 @@ function cam(f){
   f=Math.max(0,Math.min(N-1,f));var i=Math.min(N-2,Math.floor(f)),t=f-i;
   var w=TW[i]+(TW[i+1]-TW[i])*t,cxu=TC[i]+(TC[i+1]-TC[i])*t;
   var port=vh>vw*1.05;
-  var Se=Math.min((port?.9:.74)*vw,.64*vh*1.6);
-  var S=Math.min((port?.97:.92)*vw,Se*Math.pow(w/TW[0],.35));
+  var Se=Math.min((port?.7:.74)*vw,.64*vh*1.6);
+  var S=Math.min((port?.86:.92)*vw,Se*Math.pow(w/TW[0],.35));
   var c=Math.max(vw/W,S/w);
   var ox=Math.min(0,Math.max(vw-W*c,vw/2-cxu*c)),oy=vh*.45-975*c;
   return{c:c,ox:ox,oy:oy};
