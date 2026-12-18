@@ -68,20 +68,20 @@ html,body{height:100%;overflow:hidden}
 <script>
 const D={"fr": {"p": {"u": "i/fr_p.webp", "w": 1260, "h": 2239}, "l": {"u": "i/fr_l.webp", "w": 1728, "h": 3070}}, "q": {"p": {"u": "i/q_p.webp", "w": 1260, "h": 2240}, "l": {"u": "i/q_l.webp", "w": 1728, "h": 3071}}, "sd": {"p": {"u": "i/sd_p.webp", "w": 1260, "h": 2240}, "l": {"u": "i/sd_l.webp", "w": 1728, "h": 3072}}, "i1": {"p": {"u": "i/i1_p.webp", "w": 1260, "h": 2240}, "l": {"u": "i/i1_l.webp", "w": 1530, "h": 2720}}, "i2": {"p": {"u": "i/i2_p.webp", "w": 1260, "h": 2240}, "l": {"u": "i/i2_l.webp", "w": 1530, "h": 2720}}, "tq": {"p": {"u": "i/tq_p.webp", "w": 1260, "h": 2240}, "l": {"u": "i/tq_l.webp", "w": 1728, "h": 3072}}, "rc": {"p": {"u": "i/rc_p.webp", "w": 1260, "h": 2240}, "l": {"u": "i/rc_l.webp", "w": 1530, "h": 2720}}, "hd": {"p": {"u": "i/hd_p.webp", "w": 1260, "h": 2240}, "l": {"u": "i/hd_l.webp", "w": 1728, "h": 3072}}, "en": {"p": {"u": "i/en_p.webp", "w": 1260, "h": 2240}, "l": {"u": "i/en_l.webp", "w": 1530, "h": 2720}}, "tq2": {"p": {"u": "i/tq2_p.webp", "w": 1260, "h": 2240}, "l": {"u": "i/tq2_l.webp", "w": 1728, "h": 3072}}, "wh": {"p": {"u": "i/wh_p.webp", "w": 1260, "h": 2240}, "l": {"u": "i/wh_l.webp", "w": 1530, "h": 2720}}, "sd3": {"p": {"u": "i/sd3_p.webp", "w": 1260, "h": 2241}, "l": {"u": "i/sd3_l.webp", "w": 1728, "h": 3073}}};
 /* texto de cada parada: [tipo, título, texto] */
-const T=[["DMC-12", "DeLorean DMC-12", "Lataria em aço inox escovado, faixa Toyo Tires no para-brisa e faróis retangulares em duplas de cada lado. Um DMC-12 com muita personalidade."],
-["Postura", "Rodas preenchendo os arcos", "De 3/4 dá para ver o conjunto: o aço escovado sem pintura, as rodas de raios finos bem encaixadas nos arcos e o carro rente ao chão."],
-["Lateral", "Perfil em aço escovado", "Na lateral, as linhas retas do DMC-12 ficam em evidência. Uma faixa escura percorre o carro da frente à traseira, logo abaixo da linha dos vidros."],
-["Interior", "Cabine toda preta", "Couro preto, painel revestido em material tipo camurça, quadro de instrumentos em tela, volante de fundo reto e câmbio manual."],
-["Bancos", "Bancos Recaro", "Bancos Recaro em couro preto com inserto pied-de-poule em cinza e preto. A soleira da porta traz o logotipo DMC."],
+const T=[["DMC-12", "DeLorean AFD", "Anderson Dick, fundador da FuelTech, é apaixonado por De Volta para o Futuro. Nos Estados Unidos, comprou um DMC-12 sem o motor original e decidiu fazer dele o supercarro que o DeLorean nunca foi. O projeto leva a sigla AFD e passou por uma reconstrução completa."],
+["Lataria", "Aço inox, sem pintura", "O aço escovado continua à mostra. A estrutura foi desmontada, o chassi com corrosão foi reparado e a lataria recebeu martelinho de ouro."],
+["Suspensão", "Baixo e firme", "A suspensão é KW regulável, com braços inferiores dianteiros em alumínio e braços traseiros ajustáveis. Na frente, freios Wilwood. O chassi original foi reforçado para segurar a potência extra e reduzir a flexão. Tudo para o carro andar como um esportivo de verdade."],
+["Interior", "Cabine toda preta", "Couro preto e painel em camurça. O quadro de instrumentos é digital, com módulo FuelTech, e reproduz os mostradores vistos nos filmes."],
+["Bancos", "Bancos Recaro", "Bancos Recaro licenciados, em couro preto com inserto pied-de-poule cinza e preto. A soleira da porta mantém o logotipo DMC."],
 ["Lateral", "Visual limpo", "Com as portas fechadas, a lateral volta a ficar limpa: aço escovado, rodas de raios finos e a faixa escura percorrendo a carroceria."],
-["Traseira", "Vista 3/4 traseira", "Por trás, a janela traseira em venezianas e as lanternas vermelhas lembram o DMC-12 clássico. O escape aparece logo abaixo do para-choque."],
-["Traseira", "Escape à mostra", "Lanternas vermelhas, placa Georgia com o número FT e o nome DE LOREAN na traseira. Embaixo, duas ponteiras e a tubulação do escape aparente."],
-["Motor", "Motor atrás", "Como no DMC-12 original, o motor fica na traseira. A tampa abre e deixa o conjunto à vista, com o adesivo FuelTech no vidro."],
-["Motor", "Cobertura vermelha", "Sob a tampa, uma cobertura vermelha com o cavalinho da Ferrari e a FuelTech FT700 no topo. Ao redor, painéis escuros com aspecto de fibra de carbono."],
-["Motor", "Tampa aberta", "De volta à visão geral: a tampa aberta mostra o motor no compartimento traseiro, com a placa e o escape logo abaixo."],
-["Traseira", "Tampa fechada", "Com a tampa fechada, o DMC-12 reaparece de 3/4 traseiro, com a janela em venezianas, as lanternas vermelhas e o escape aparente."],
-["Rodas", "Rodas de raios finos", "Rodas escuras com dezenas de raios finos e tampa central AFD, calçadas com pneus Toyo Proxes. No vidro lateral, o adesivo FuelTech Vision FT."],
-["Lateral", "Perfil completo", "De perfil, o conjunto aparece inteiro: lataria em aço, rodas de raios finos e a faixa escura que percorre o carro."]];
+["Traseira", "O motor foi para trás", "No DMC-12 de fábrica, o motor também ficava atrás: um V6 de 2,8 litros e 132 cv. Ele saiu, e no lugar entrou um V8 Ferrari. Para caber, sobrou cerca de 1 cm de folga no compartimento. A origem do motor é uma Ferrari California que tinha sido batida."],
+["Traseira", "Escape à mostra", "Lanternas vermelhas, placa Georgia com o número FT e o nome DE LOREAN. Embaixo, o escape exclusivo da R Flow, de Sorocaba (SP)."],
+["Motor", "V8 de Ferrari", "O motor agora é um V8 F136 de 4,3 litros aspirado, de uma Ferrari California 2012 batida. De fábrica ele faz 454 cv. O dono fala em mais de 500 cv e espera chegar a 600, sem medição em dinamômetro."],
+["Motor", "Cobertura vermelha", "Sob a tampa, a cobertura vermelha com o cavalinho da Ferrari e a FuelTech FT700 no topo, a central que comanda o motor."],
+["Câmbio", "Câmbio Porsche", "O V8 trabalha com um câmbio Porsche de seis marchas, atrás, com embreagem sob medida feita no Brasil e enviada aos Estados Unidos. O filtro de ar é uma réplica do capacitor de fluxo, a peça da máquina do tempo."],
+["Traseira", "Tampa fechada", "Com a tampa fechada, o DMC-12 volta ao visual de série: janela em venezianas, lanternas vermelhas e escape aparente."],
+["Rodas", "Rodas de raios finos", "Aro 16 na frente e 17 atrás, no desenho das rodas originais, com tampa central AFD e pneus Toyo Proxes R888R. No vidro, o adesivo FuelTech Vision FT."],
+["Estrada", "Feito para rodar", "Estreou no SEMA Show de 2024. Em 2025, Anderson levou o carro de Atlanta a Las Vegas, cerca de 3.200 km, uma semana antes do SEMA, para provar que não é só carro de show. Hoje é usado em passeios curtos, encontros de carros e para andar com os filhos."]];
 /* paradas: i=foto, fx/fy=ponto de foco (0 a 1), rw=largura da região mostrada (1=carro inteiro) */
 const S=[{i:'fr',zl:0.91,fy:0.5},
 {i:'q'},
@@ -200,7 +200,7 @@ function frame(Tt){
  dEls.forEach((e,j)=>e.classList.toggle('on',j===act));
  document.getElementById('ct').textContent=(act+1)+' de '+T.length;
 }
-const FORCE=new Set([]);
+const FORCE=new Set([8,10,13]);
 function splitTxt(t){const m=t.match(/[^.!?]+[.!?]+\s*/g);if(!m||m.length<2||t.length<=200)return null;let best=1,bd=1e9;for(let k=1;k<m.length;k++){const a=m.slice(0,k).join('').length,df=Math.abs(a-t.length*.4);if(df<bd){bd=df;best=k}}return[m.slice(0,best).join('').trim(),m.slice(best).join('').trim()]}
 T.forEach((s,i)=>{
  const d=document.createElement('div');d.className='s';
@@ -213,7 +213,7 @@ T.forEach((s,i)=>{
 });
 const sEls=[...txt.children],dEls=[...dots.children];
 /* textos divididos (celular em pé): a metade de cima termina logo acima do carro e a de baixo começa logo abaixo, por passo */
-const EDGE={};
+const EDGE={"0": [0.347, 0.632], "2": [0.404, 0.567], "6": [0.371, 0.607], "8": [0.412, 0.715], "10": [0.412, 0.715], "13": [0.391, 0.552]};
 const mqSp=matchMedia('(max-width:899px) and (orientation:portrait)');
 function layoutSp(){const Hh=innerHeight,sa=parseFloat(getComputedStyle(document.documentElement).paddingTop)||0;sEls.forEach((e,i)=>{if(!e.classList.contains('sp'))return;const hd=e.querySelector('.hd'),p2=e.querySelector('.p2'),E=EDGE[i];if(!mqSp.matches||!E){hd.style.top='';p2.style.top='';return}hd.style.top=Math.max(sa+58,E[0]*Hh-hd.offsetHeight)+'px';p2.style.top=(E[1]*Hh)+'px'})}
 layoutSp();addEventListener('resize',layoutSp);addEventListener('orientationchange',layoutSp);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layoutSp);
