@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Um passeio em scroll pelo DeLorean DMC-12: da frente ao motor, às rodas e de volta."><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Studio Tuning Garage"><meta property="og:title" content="DeLorean DMC-12 | Studio Tuning Garage"><meta property="og:description" content="Um passeio em scroll pelo DeLorean DMC-12: da frente ao motor, às rodas e de volta."><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-st-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-st-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DeLorean DMC-12</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#090b10;--fg:#f5f4f0;--mut:#d0d2da;--red:#e5262f;--display:"Anton","Impact","Arial Narrow",sans-serif;--body:"Barlow","Helvetica Neue",Arial,sans-serif;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ink);color:var(--fg);font-family:var(--body)}
+html,body{height:100%;overflow:hidden}
+#sc{position:fixed;inset:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:none;outline:none;-webkit-overflow-scrolling:touch}
+#sc>#stage,#sc>.shade,#sc>#txt,#sc>#bar{pointer-events:none}
+#spacer{height:1200vh}
+#stage{position:fixed;inset:0;overflow:hidden;background:#15171d}
+.ly{position:absolute;inset:0;opacity:0;overflow:hidden}
+.ly .mn{position:absolute;left:0;top:0;transform-origin:0 0}
+.shade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(6,8,12,.9) 0%,rgba(6,8,12,.55) 30%,transparent 56%),linear-gradient(180deg,rgba(6,8,12,.55),transparent 16%)}
+.hud{position:fixed;left:0;right:0;pointer-events:none;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));font-size:15px;color:var(--mut)}
+.top{top:calc(env(safe-area-inset-top,0px) + 16px);display:flex;justify-content:space-between;align-items:center;gap:16px}
+.top a{pointer-events:auto;color:var(--fg);text-decoration:none;font-weight:600}
+.top a:hover{text-decoration:underline;text-underline-offset:3px}
+.top .r{display:flex;align-items:center;gap:12px}
+#auto{pointer-events:auto;width:30px;height:30px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:var(--fg);opacity:.55;cursor:pointer;display:grid;place-items:center;transition:opacity .2s,background .2s}
+#auto:hover,#auto[aria-pressed=true]{opacity:.95}
+#fs{pointer-events:auto;width:30px;height:30px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:var(--fg);opacity:.55;cursor:pointer;display:grid;place-items:center;transition:opacity .2s}
+#fs:hover,#fs[aria-pressed=true]{opacity:.95}
+#fs:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+#fs svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.5}
+#auto:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+#auto svg{width:12px;height:12px;fill:currentColor}
+#txt{position:fixed;left:max(20px,env(safe-area-inset-left,0px));right:64px;bottom:calc(env(safe-area-inset-bottom,0px) + 40px);max-width:560px}
+.s{position:absolute;left:0;bottom:0;right:0;opacity:0;transform:translateY(14px);transition:opacity .4s,transform .4s;pointer-events:none}
+.s.on{opacity:1;transform:none}
+.s small{display:block;color:var(--mut);font-size:15px;font-weight:500}
+.s h2{margin:4px 0 10px;font:400 clamp(44px,9vw,92px)/.94 var(--display);text-transform:uppercase}
+.s p{margin:0;color:var(--mut);font-size:17px;line-height:1.5;max-width:46ch}
+.s a.go{display:inline-block;margin-top:16px;padding:13px 20px;border-radius:3px;background:var(--red);color:#fff;font-weight:600;text-decoration:none}
+#dots{position:fixed;right:max(14px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px}
+#dots{pointer-events:none}
+#dots button{pointer-events:auto;width:22px;height:22px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+#dots button::after{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid var(--mut)}
+#dots button.on::after{background:var(--red);border-color:var(--red)}
+#dots button:focus-visible{outline:2px solid var(--red);border-radius:50%}
+#bar{position:fixed;left:0;bottom:env(safe-area-inset-bottom,0px);height:3px;width:0;background:var(--red)}
+#hint{bottom:calc(env(safe-area-inset-bottom,0px) + 12px);text-align:center;transition:opacity .4s}
+@media(min-width:900px){.s p{font-size:18px}#txt{max-width:390px}.s h2{font-size:clamp(40px,5vw,66px)}}
+.s .p2{margin-top:.7em}.s.fs .p2{margin-top:0}.s .hd p:empty{display:none}
+@media(max-width:899px) and (orientation:portrait){.s.sp{transform:none}.s.sp .hd{position:fixed;left:max(20px,env(safe-area-inset-left,0px));right:64px;top:calc(env(safe-area-inset-top,0px) + 58px);text-shadow:0 1px 14px rgba(0,0,0,.65)}.s.sp .p2{margin-top:0;position:fixed;left:max(20px,env(safe-area-inset-left,0px));right:64px;text-shadow:0 1px 14px rgba(0,0,0,.65)}.s.sp .hd p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.s{transition:none}}
+.top a.bk{display:inline-flex;align-items:center;gap:9px;padding:6px 10px 6px 0}.top a.bk img{height:22px;width:auto;display:block}.top a.bk:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:4px}
+</style>
+</head>
+<body>
+<div id="sc" tabindex="-1">
+<div id="spacer"></div>
+<div id="stage"></div>
+<div class="shade"></div>
+<div class="hud top"><a class="bk" href="/" aria-label="Voltar para a garagem"><img src="/fotos/logo-st.png" alt="" width="19" height="22"><span>Studio Tuning Garage</span></a><span class="r"><button id="fs" type="button" aria-label="Tela cheia" aria-pressed="false" hidden></button><button id="auto" type="button" aria-label="Rolagem automática" aria-pressed="false"></button><span id="ct"></span></span></div>
+<div id="txt"></div>
+<div id="dots"></div>
+<div class="hud" id="hint">Role para navegar</div>
+<div id="bar"></div>
+</div>
+<script>
+const D={"fr": {"p": {"u": "i/fr_p.webp", "w": 1260, "h": 2239}, "l": {"u": "i/fr_l.webp", "w": 1728, "h": 3070}}, "q": {"p": {"u": "i/q_p.webp", "w": 1260, "h": 2240}, "l": {"u": "i/q_l.webp", "w": 1728, "h": 3071}}, "sd": {"p": {"u": "i/sd_p.webp", "w": 1260, "h": 2240}, "l": {"u": "i/sd_l.webp", "w": 1728, "h": 3072}}, "sdo": {"p": {"u": "i/sdo_p.webp", "w": 1260, "h": 2240}, "l": {"u": "i/sdo_l.webp", "w": 1728, "h": 3072}}, "i1": {"p": {"u": "i/i1_p.webp", "w": 1260, "h": 2240}, "l": {"u": "i/i1_l.webp", "w": 1530, "h": 2720}}, "i2": {"p": {"u": "i/i2_p.webp", "w": 1260, "h": 2240}, "l": {"u": "i/i2_l.webp", "w": 1530, "h": 2720}}, "tq": {"p": {"u": "i/tq_p.webp", "w": 1260, "h": 2240}, "l": {"u": "i/tq_l.webp", "w": 1728, "h": 3072}}, "rc": {"p": {"u": "i/rc_p.webp", "w": 1260, "h": 2240}, "l": {"u": "i/rc_l.webp", "w": 1530, "h": 2720}}, "hd": {"p": {"u": "i/hd_p.webp", "w": 1260, "h": 2240}, "l": {"u": "i/hd_l.webp", "w": 1728, "h": 3072}}, "en": {"p": {"u": "i/en_p.webp", "w": 1260, "h": 2240}, "l": {"u": "i/en_l.webp", "w": 1530, "h": 2720}}, "tq2": {"p": {"u": "i/tq2_p.webp", "w": 1260, "h": 2240}, "l": {"u": "i/tq2_l.webp", "w": 1728, "h": 3072}}, "wh": {"p": {"u": "i/wh_p.webp", "w": 1260, "h": 2240}, "l": {"u": "i/wh_l.webp", "w": 1530, "h": 2720}}, "sd3": {"p": {"u": "i/sd3_p.webp", "w": 1260, "h": 2241}, "l": {"u": "i/sd3_l.webp", "w": 1728, "h": 3073}}};
+/* texto de cada parada: [tipo, título, texto] */
+const T=[["DMC-12", "DeLorean DMC-12", "Lataria em aço inox escovado, faixa Toyo Tires no para-brisa e faróis retangulares em duplas de cada lado. Um DMC-12 com muita personalidade."],
+["Postura", "Rodas preenchendo os arcos", "De 3/4 dá para ver o conjunto: o aço escovado sem pintura, as rodas de raios finos bem encaixadas nos arcos e o carro rente ao chão."],
+["Lateral", "Perfil em aço escovado", "Na lateral, as linhas retas do DMC-12 ficam em evidência. Uma faixa escura percorre o carro da frente à traseira, logo abaixo da linha dos vidros."],
+["Portas", "Asas de gaivota", "As portas abrem para cima, marca registrada do DMC-12, e deixam o interior à mostra."],
+["Interior", "Cabine toda preta", "Couro preto, painel revestido em material tipo camurça, quadro de instrumentos em tela, volante de fundo reto e câmbio manual."],
+["Bancos", "Bancos Recaro", "Bancos Recaro em couro preto com inserto pied-de-poule em cinza e preto. A soleira da porta traz o logotipo DMC."],
+["Lateral", "Visual limpo", "Com as portas fechadas, a lateral volta a ficar limpa: aço escovado, rodas de raios finos e a faixa escura percorrendo a carroceria."],
+["Traseira", "Vista 3/4 traseira", "Por trás, a janela traseira em venezianas e as lanternas vermelhas lembram o DMC-12 clássico. O escape aparece logo abaixo do para-choque."],
+["Traseira", "Escape à mostra", "Lanternas vermelhas, placa Georgia com o número FT e o nome DE LOREAN na traseira. Embaixo, duas ponteiras e a tubulação do escape aparente."],
+["Motor", "Motor atrás", "Como no DMC-12 original, o motor fica na traseira. A tampa abre e deixa o conjunto à vista, com o adesivo FuelTech no vidro."],
+["Motor", "Cobertura vermelha", "Sob a tampa, uma cobertura vermelha com o cavalinho da Ferrari e a FuelTech FT700 no topo. Ao redor, painéis escuros com aspecto de fibra de carbono."],
+["Motor", "Tampa aberta", "De volta à visão geral: a tampa aberta mostra o motor no compartimento traseiro, com a placa e o escape logo abaixo."],
+["Traseira", "Tampa fechada", "Com a tampa fechada, o DMC-12 reaparece de 3/4 traseiro, com a janela em venezianas, as lanternas vermelhas e o escape aparente."],
+["Rodas", "Rodas de raios finos", "Rodas escuras com dezenas de raios finos e tampa central AFD, calçadas com pneus Toyo Proxes. No vidro lateral, o adesivo FuelTech Vision FT."],
+["Lateral", "Perfil completo", "De perfil, o conjunto aparece inteiro: lataria em aço, rodas de raios finos e a faixa escura que percorre o carro."]];
+/* paradas: i=foto, fx/fy=ponto de foco (0 a 1), rw=largura da região mostrada (1=carro inteiro) */
+const S=[{i:'fr',zl:0.91,fy:0.5},
+{i:'q'},
+{i:'sd'},
+{i:'sdo',fy:0.5},
+{i:'i1',det:1,fx:0.5,fy:0.5},
+{i:'i2',det:1,fx:0.5,fy:0.5},
+{i:'sd'},
+{i:'tq'},
+{i:'rc',det:1,fx:0.5,fy:0.45},
+{i:'hd',fy:0.5},
+{i:'en',det:1,fx:0.5,fy:0.5},
+{i:'hd',fy:0.5},
+{i:'tq2'},
+{i:'wh',det:1,fx:0.5,fy:0.56},
+{i:'sd3'},
+{i:'fr',m1:1,zl:0.91,fy:0.5}
+];
+/* órbitas em vídeo: de uma foto à outra. A0/A1 = transformação afim foto→quadro no início e no fim; o=primeiro quadro em FR; n=nº de quadros */
+const VIDS={"l": {"0": {"k": 0, "o": 0, "ix": [0, 1, 2, 3, 4, 6, 8, 10, 12, 14, 16, 19, 21, 23, 26, 29, 31, 34, 37, 40, 42, 45, 48, 50, 52, 55, 57, 59, 61, 63, 65, 67, 68, 69, 70, 71], "N": 72, "A0": [[1.0003712177276611, 0.000675663526635617, -0.7243934869766235], [-0.00012614644947461784, 1.000622034072876, -0.3971724212169647]], "A1": [[1.000343918800354, 0.00018816353986039758, -0.4078955352306366], [-0.000373601884348318, 1.0001270771026611, 0.2212558388710022]]}, "1": {"k": 1, "o": 36, "ix": [0, 1, 2, 3, 4, 6, 8, 10, 12, 14, 16, 19, 21, 23, 26, 29, 31, 34, 37, 40, 42, 45, 48, 50, 52, 55, 57, 59, 61, 63, 65, 67, 68, 69, 70, 71], "N": 72, "A0": [[0.9983015656471252, 0.0031016904395073652, -1.4145389795303345], [-0.0006832123035565019, 1.001303791999817, -0.7215190529823303]], "A1": [[1.0015336275100708, 0.0007945949910208583, -1.8927977085113525], [0.0006587787065654993, 1.0022329092025757, -2.373807191848755]]}, "2": {"k": 2, "o": 72, "ix": [0, 1, 2, 3, 4, 6, 8, 10, 12, 14, 16, 19, 21, 23, 26, 29, 31, 34, 37, 40, 42, 45, 48, 50, 52, 55, 57, 59, 61, 63, 65, 67, 68, 69, 70, 71], "N": 72, "A0": [[1.0001916885375977, -0.0013863913482055068, 1.2121702432632446], [0.00040500235627405345, 1.0026136636734009, -2.6197900772094727]], "A1": [[1.0000295639038086, -0.0008098898106254637, 0.7570304870605469], [0.00020404394308570772, 1.0007933378219604, -0.7446901202201843]]}, "3": {"k": 3, "o": 108, "ix": [0, 1, 2, 3, 4, 6, 8, 10, 12, 14, 16, 19, 21, 23, 26, 29, 31, 34, 37, 40, 42, 45, 48, 50, 52, 55, 57, 59, 61, 63, 65, 67, 68, 69, 70, 71], "N": 72, "A0": [[0.9980252385139465, -0.0012043779715895653, 2.3754427433013916], [0.00017019471852108836, 0.9986963272094727, 1.2719519138336182]], "A1": [[0.9999316334724426, 9.3834105427959e-06, -0.0037818942219018936], [-0.0003819760459009558, 0.9994533658027649, 0.7951115965843201]]}, "4": {"k": 4, "o": 144, "ix": [0, 1, 2, 3, 4, 6, 8, 10, 12, 14, 16, 19, 21, 23, 26, 29, 31, 34, 37, 40, 42, 45, 48, 50, 52, 55, 57, 59, 61, 63, 65, 67, 68, 69, 70, 71], "N": 72, "A0": [[0.999966025352478, -0.00013865951041225344, 0.3671678602695465], [-0.00023134134244173765, 1.0000461339950562, -0.003212199080735445]], "A1": [[1.000869631767273, -0.0003421292931307107, -0.14924436807632446], [8.963571599451825e-05, 1.0000860691070557, 0.010220435447990894]]}, "5": {"k": 5, "o": 180, "ix": [0, 1, 2, 3, 4, 6, 8, 10, 12, 14, 16, 19, 21, 23, 26, 29, 31, 34, 37, 40, 42, 45, 48, 50, 52, 55, 57, 59, 61, 63, 65, 67, 68, 69, 70, 71], "N": 72, "A0": [[1.000601053237915, -5.552633956540376e-05, -0.20806686580181122], [0.00020516612858045846, 1.000531792640686, -0.6860079765319824]], "A1": [[1.140923261642456, -0.0010063339723274112, -69.20869445800781], [-0.001068519544787705, 1.1511986255645752, -134.70156860351562]]}, "6": {"k": 6, "o": 216, "ix": [0, 1, 2, 3, 4, 6, 8, 10, 12, 14, 16, 19, 21, 23, 26, 29, 31, 34, 37, 40, 42, 45, 48, 50, 52, 55, 57, 59, 61, 63, 65, 67, 68, 69, 70, 71], "N": 72, "A0": [[0.9980975389480591, 0.0005957323592156172, 1.0507596731185913], [-0.00021612770797219127, 0.9984816908836365, 1.8243433237075806]], "A1": [[1.0005385875701904, -0.0014434348559007049, 1.2801706790924072], [-0.0005255129653960466, 1.0019010305404663, -0.6440474987030029]]}, "7": {"k": 7, "o": 252, "ix": [0, 1, 2, 3, 4, 6, 8, 10, 12, 14, 16, 19, 21, 23, 26, 29, 31, 34, 37, 40, 42, 45, 48, 50, 52, 55, 57, 59, 61, 63, 65, 67, 68, 69, 70, 71], "N": 72, "A0": [[0.9981789588928223, -0.002678410615772009, 3.9787838459014893], [-0.00044911805889569223, 1.0003725290298462, 0.7445251941680908]], "A1": [[0.9998815655708313, -0.00018025439931079745, 0.5212045311927795], [-8.567739132558927e-05, 0.9996305704116821, 0.2748836278915405]]}, "8": {"k": 8, "o": 288, "ix": [0, 1, 2, 3, 4, 6, 8, 10, 12, 14, 16, 19, 21, 23, 26, 29, 31, 34, 37, 40, 42, 45, 48, 50, 52, 55, 57, 59, 61, 63, 65, 67, 68, 69, 70, 71], "N": 72, "A0": [[0.9996383190155029, -3.619870403781533e-05, 0.46769747138023376], [0.00014534787624143064, 1.000149130821228, -0.27865466475486755]], "A1": [[1.0004969835281372, -0.00023432672605849802, -0.12306588888168335], [0.0007129522273316979, 1.000639796257019, -0.8761518597602844]]}, "9": {"k": 9, "o": 324, "ix": [0, 1, 2, 3, 4, 6, 8, 10, 12, 14, 16, 19, 21, 23, 26, 29, 31, 34, 37, 40, 42, 45, 48, 50, 52, 55, 57, 59, 61, 63, 65, 67, 68, 69, 70, 71], "N": 72, "A0": [[0.9956778883934021, 0.00013309942733030766, 2.260516405105591], [-0.000620586855802685, 0.9970706105232239, 2.8670828342437744]], "A1": [[0.9991709589958191, -0.00012593115388881415, 0.7626142501831055], [-2.3023811081657186e-05, 0.9989053606987, 1.231695294380188]]}, "10": {"k": 9, "o": 324, "ix": [0, 1, 2, 3, 4, 6, 8, 10, 12, 14, 16, 19, 21, 23, 26, 29, 31, 34, 37, 40, 42, 45, 48, 50, 52, 55, 57, 59, 61, 63, 65, 67, 68, 69, 70, 71], "N": 72, "A0": [[0.9991709589958191, -0.00012593115388881415, 0.7626142501831055], [-2.3023811081657186e-05, 0.9989053606987, 1.231695294380188]], "A1": [[0.9956778883934021, 0.00013309942733030766, 2.260516405105591], [-0.000620586855802685, 0.9970706105232239, 2.8670828342437744]], "rev": true}, "11": {"k": 10, "o": 360, "ix": [0, 1, 2, 3, 4, 6, 8, 10, 12, 14, 16, 19, 21, 23, 26, 29, 31, 34, 37, 40, 42, 45, 48, 50, 52, 55, 57, 59, 61, 63, 65, 67, 68, 69, 70, 71], "N": 72, "A0": [[0.9994983673095703, 0.0010387302609160542, -0.19267457723617554], [-0.0008109912741929293, 1.0002601146697998, 0.30756768584251404]], "A1": [[1.0001686811447144, 0.001010741339996457, -1.0952786207199097], [0.0002352014125790447, 0.9996784329414368, 0.3766098916530609]]}, "12": {"k": 11, "o": 396, "ix": [0, 1, 2, 3, 4, 6, 8, 10, 12, 14, 16, 19, 21, 23, 26, 29, 31, 34, 37, 40, 42, 45, 48, 50, 52, 55, 57, 59, 61, 63, 65, 67, 68, 69, 70, 71], "N": 72, "A0": [[0.9987052083015442, 0.00088441779371351, -0.001695819548331201], [-5.430028977571055e-05, 0.9975629448890686, 2.5415306091308594]], "A1": [[1.0005569458007812, 4.580213499139063e-05, -0.7013987302780151], [7.890093547757715e-05, 1.000446081161499, -0.49042990803718567]]}, "13": {"k": 12, "o": 432, "ix": [0, 1, 2, 3, 4, 6, 8, 10, 12, 14, 16, 19, 21, 23, 26, 29, 31, 34, 37, 40, 42, 45, 48, 50, 52, 55, 57, 59, 61, 63, 65, 67, 68, 69, 70, 71], "N": 72, "A0": [[1.0004754066467285, 0.00017427072452846915, 0.08682145923376083], [-4.024032750749029e-05, 1.00057053565979, -0.3992803692817688]], "A1": [[1.0041325092315674, 0.0013971799053251743, -3.1994168758392334], [0.00010515216126805171, 1.0026856660842896, -1.702993392944336]]}, "14": {"k": 13, "o": 468, "ix": [0, 1, 2, 3, 4, 6, 8, 10, 12, 14, 16, 19, 21, 23, 26, 29, 31, 34, 37, 40, 42, 45, 48, 50, 52, 55, 57, 59, 61, 63, 65, 67, 68, 69, 70, 71], "N": 72, "A0": [[0.9995369911193848, 0.002831071149557829, -2.1350619792938232], [0.00026557184173725545, 0.9982771873474121, 2.2630581855773926]], "A1": [[1.0002371072769165, 0.0013226820155978203, -1.8623552322387695], [0.0001695666287560016, 1.0006824731826782, -0.5892753601074219]]}}},PKS={"l": [{"o": 0, "off": [0, 13020, 25786, 38694, 51738, 64788, 78188, 91288, 104710, 117966, 131754, 145596, 160324, 175784, 191818, 209366, 227384, 245754, 265250, 284790, 304502, 324236, 343822, 363036, 382014, 400718, 418826, 436816, 454350, 471778, 488842, 505524, 521866, 538200, 554302, 570380, 586486]}, {"o": 36, "off": [0, 15794, 31720, 47850, 63838, 79868, 95954, 111948, 128350, 144218, 160454, 176406, 192376, 208334, 224192, 240064, 255454, 270704, 286266, 301150, 315646, 329878, 343742, 356952, 369932, 382334, 394302, 406018, 417298, 428376, 439194, 449428, 459406, 469326, 479194, 489000, 498738]}, {"o": 72, "off": [0, 10044, 20022, 29994, 40026, 50164, 60348, 70536, 80800, 91212, 101580, 111958, 122486, 133126, 143852, 154700, 165644, 176744, 187854, 199026, 210162, 221442, 232792, 244064, 255388, 266726, 278058, 289356, 300692, 312162, 323614, 335256, 346854, 358390, 369950, 381472, 393028]}, {"o": 108, "off": [0, 11466, 23192, 34982, 46990, 58978, 71094, 83592, 96166, 109516, 122408, 136304, 150494, 165336, 180222, 197136, 214458, 232886, 251516, 271818, 295876, 321724, 351724, 382646, 418488, 455138, 500488, 549490, 604994, 666118, 735070, 810338, 890284, 974546, 1060864, 1146994, 1234056]}, {"o": 144, "off": [0, 87524, 176252, 264864, 352936, 438256, 518898, 596932, 669198, 740706, 806466, 869888, 928374, 985246, 1039298, 1094122, 1144012, 1196554, 1243154, 1287386, 1333768, 1380408, 1432062, 1484418, 1542920, 1599734, 1663304, 1727372, 1794202, 1861580, 1929830, 1998936, 2068326, 2138206, 2208186, 2277808, 2347498]}, {"o": 180, "off": [0, 72750, 145498, 218554, 291160, 362630, 432340, 500246, 563518, 627666, 686926, 744706, 798870, 852746, 903220, 951824, 993974, 1035522, 1072052, 1105832, 1136522, 1162824, 1182356, 1199938, 1219658, 1237796, 1255968, 1271902, 1286950, 1301110, 1314252, 1326848, 1338456, 1349864, 1361552, 1372782, 1383530]}, {"o": 216, "off": [0, 9848, 19792, 29768, 39784, 49768, 59772, 69832, 79992, 90312, 100594, 110874, 121210, 131704, 142210, 153302, 164516, 176164, 187954, 200320, 213364, 226690, 240232, 253732, 267664, 281218, 295374, 309118, 323108, 337262, 351552, 365870, 379848, 393922, 408226, 422464, 436692]}, {"o": 252, "off": [0, 14878, 30002, 45084, 60238, 75550, 91058, 106980, 123116, 140050, 156986, 174630, 192972, 212398, 232106, 254050, 274766, 297248, 318334, 340324, 363380, 386426, 409690, 431362, 456480, 479568, 506976, 532412, 559860, 587090, 615780, 646000, 676320, 707536, 739444, 771110, 802594]}, {"o": 288, "off": [0, 32134, 64684, 97524, 130118, 161874, 192260, 221970, 249308, 277128, 301452, 325538, 348504, 371206, 392058, 414812, 436664, 460750, 484130, 507822, 531952, 555608, 579108, 601466, 623842, 645154, 666050, 686158, 705760, 724890, 743312, 761466, 779188, 796750, 814318, 831754, 848832]}, {"o": 324, "off": [0, 17112, 34606, 52176, 69914, 87764, 106036, 124888, 144600, 165478, 187050, 210052, 235888, 263338, 292940, 327006, 363638, 404200, 446216, 492462, 546618, 603268, 666884, 732296, 806024, 876336, 955676, 1035010, 1117284, 1200832, 1286454, 1373810, 1462096, 1551884, 1641822, 1731224, 1820270]}, {"o": 360, "off": [0, 16594, 33270, 49912, 66580, 82998, 99544, 116202, 132812, 149628, 166114, 182656, 199286, 216040, 232734, 250318, 267710, 285870, 303292, 321158, 339236, 356774, 374498, 391872, 409634, 426754, 443962, 460698, 477506, 494214, 510816, 527392, 543858, 560234, 576714, 593144, 609558]}, {"o": 396, "off": [0, 15902, 31812, 47810, 63884, 80156, 96724, 113702, 131316, 150498, 169802, 190676, 212322, 234648, 258050, 284238, 311548, 341108, 372202, 405730, 442214, 479970, 520476, 563776, 611244, 658014, 709288, 760892, 813768, 866934, 920448, 974002, 1028058, 1082240, 1136488, 1190436, 1245098]}, {"o": 432, "off": [0, 57356, 114314, 170956, 228314, 284540, 338828, 392222, 441826, 492192, 536826, 579068, 615936, 650614, 682050, 711792, 736300, 760704, 781694, 800734, 818700, 835806, 852490, 867770, 883340, 897368, 911326, 923696, 936000, 947636, 958658, 969486, 979640, 989782, 999948, 1009900, 1019672]}, {"o": 468, "off": [0, 10080, 20334, 30634, 40950, 51418, 61986, 72766, 83672, 95126, 106414, 118372, 130582, 143504, 156458, 170850, 185404, 201132, 216614, 232396, 248360, 264034, 279506, 294358, 309622, 323860, 338346, 351690, 364932, 377682, 390386, 402986, 415652, 428338, 441168, 453766, 466854]}]};
+const SET='l',VID=VIDS[SET],PK=PKS[SET];
+const NAT={"fr": [1080, 1920], "q": [1080, 1920], "sd": [1080, 1920], "sdo": [1080, 1920], "i1": [1080, 1920], "i2": [1080, 1920], "tq": [1080, 1920], "rc": [1080, 1920], "hd": [1080, 1920], "en": [1080, 1920], "tq2": [1080, 1920], "wh": [1080, 1920], "sd3": [1080, 1920]};
+const ST=[];S.forEach((s,n)=>{ST.push({k:'hold',a:n,d:n===S.length-1?.4:1.1});if(n<S.length-1)ST.push(VID[n]?{k:'move',a:n,b:n+1,v:VID[n],d:VID[n].d||1.5}:{k:'move',a:n,b:n+1,d:S[n].i===S[n+1].i?1.5:1.4})});
+let TOT=0;const st0=[];ST.forEach(s=>{st0.push(TOT);TOT+=s.d});
+const UPV=75;document.getElementById('spacer').style.height=(TOT*UPV+100)+'vh';
+const stage=document.getElementById('stage'),txt=document.getElementById('txt'),dots=document.getElementById('dots');
+const L={};const SC=document.getElementById('sc');const LH=()=>innerHeight;let W=innerWidth,H=LH(),VAR='p';
+const V=k=>D[k][VAR]||D[k].p;
+for(const k in D){const ly=document.createElement('div');ly.className='ly';
+ const mn=new Image();mn.className='mn';mn.alt='';mn.decoding='async';
+ ly.appendChild(mn);stage.appendChild(ly);L[k]={ly,mn,cu:''}}
+function setVar(){VAR=W/H<1?'p':'l';
+ for(const k in L){const v=V(k),l=L[k];l.w=v.w;l.h=v.h;if(l.cu!==v.u){l.cu=v.u;l.mn.src=v.u;if(l.mn.decode)l.mn.decode().catch(()=>{})}
+  l.mn.style.width=v.w+'px';l.mn.style.height=v.h+'px'}}
+setVar();
+const vc=document.createElement('canvas');vc.width=1080;vc.height=1920;
+vc.style.cssText='position:absolute;left:0;top:0;transform-origin:0 0;opacity:0;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect';
+stage.appendChild(vc);const cxv=vc.getContext('2d');
+const NF=PK.reduce((a,p)=>a+p.off.length-1,0),blobs=new Array(NF),cache=new Map(),pend=new Set();let lastKey='';let WR=9;
+const packSt={},packOK={};
+function loadPack(k,n){n=n||0;const p=PK[k];
+ return packSt[k]=fetch('p/'+SET+k+'.webp').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(ab=>{
+  for(let j=0;j<p.off.length-1;j++)blobs[p.o+j]=new Blob([ab.slice(p.off[j],p.off[j+1])],{type:'image/webp'});packOK[k]=1;return true})
+  .catch(()=>n<2?new Promise(r=>setTimeout(r,1500)).then(()=>loadPack(k,n+1)):(packSt[k]=false))}
+const need=[];ST.forEach((s,j)=>{if(s.v&&!need.some(x=>x.k===s.v.k))need.push({j,k:s.v.k})});
+let ci=0,run=0;
+function pump(){while(run<2){let best=null,bd=1e9;for(const x of need){if(packSt[x.k]!==undefined)continue;const d=(x.j-ci+ST.length)%ST.length;if(d<bd){bd=d;best=x}}if(!best)return;run++;loadPack(best.k).then(()=>{run--;pump()})}}
+function want(i){if(i<0||i>=NF||!blobs[i]||cache.has(i)||pend.has(i))return;pend.add(i);createImageBitmap(blobs[i]).then(b=>{pend.delete(i);cache.set(i,b)}).catch(()=>pend.delete(i))}
+function near(i,lo,hi){for(let d=0;d<=hi-lo;d++){const a=cache.get(i-d);if(a&&i-d>=lo)return a;const b=cache.get(i+d);if(b&&i+d<=hi)return b}return null}
+function warm(c){for(let d=0;d<=WR;d++){want(c+d);want(c-d)}for(const [k,b] of cache)if(Math.abs(k-c)>WR+4){b.close();cache.delete(k)}}
+function slotOf(v,s){const ix=v.ix;let b=0,bd=1e9;for(let k=0;k<ix.length;k++){const d=Math.abs(ix[k]-s);if(d<bd){bd=d;b=k}}return b}
+const ids=new WeakMap();let uid=0;const bid=b=>{if(!b)return 0;let v=ids.get(b);if(!v){v=++uid;ids.set(b,v)}return v};
+function drawVid(v,s,R,dx){
+ const lo=v.o,hi=v.o+v.ix.length-1,cl=x=>Math.max(0,Math.min(v.N-1,Math.round(x)));
+ warm(lo+slotOf(v,cl(s)));
+ const O=R<.3?[0]:R<1.2?[0,-1,1]:R<2.2?[0,-1,1,-.5,.5]:[0,-1,1,-2/3,2/3,-1/3,1/3];
+ const bms=O.map(o=>near(lo+slotOf(v,cl(s+o*R)),lo,hi));
+ const key=bms.map(bid).join(',')+'|'+(dx*(O.length>1)).toFixed(1);
+ if(!bms[0]){if(lastKey){cxv.clearRect(0,0,1080,1920);lastKey=''}return false}
+ if(key===lastKey)return true;lastKey=key;
+ cxv.clearRect(0,0,1080,1920);
+ const y0=v.cy?v.cy[0]:0,hh=v.cy?v.cy[1]-v.cy[0]:1920;
+ for(let k=0;k<O.length;k++){const b=bms[k];if(!b)continue;cxv.globalAlpha=1/(k+1);cxv.drawImage(b,O[k]*dx,y0,1080,hh)}
+ cxv.globalAlpha=1;
+ if(v.cy){cxv.globalCompositeOperation='destination-in';const g=cxv.createLinearGradient(0,v.cy[0],0,v.cy[1]);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.07,'#000');g.addColorStop(.93,'#000');g.addColorStop(1,'rgba(0,0,0,0)');cxv.fillStyle=g;cxv.fillRect(0,0,1080,1920);cxv.globalCompositeOperation='source-over'}
+ return true}
+/* matriz CSS que leva o quadro do vídeo à tela, de modo que ele coincida com a foto posicionada pela câmera c (sw já com o zoom da parada) */
+function vmat(c,sw,A){
+ const l=L[c.i],nt=NAT[c.i],h=sw*l.h/l.w,kx=sw/nt[0],ky=h/nt[1],X0=c.ax-c.fx*sw,Y0=c.ay-c.fy*h;
+ const a=A[0][0],b=A[0][1],tx=A[0][2],cc=A[1][0],d=A[1][1],ty=A[1][2],dt=a*d-b*cc;
+ return[kx*d/dt,-ky*cc/dt,-kx*b/dt,ky*a/dt,X0+kx*(-(d*tx-b*ty)/dt),Y0+ky*((cc*tx-a*ty)/dt)]}
+const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+const lerp=(a,b,t)=>a+(b-a)*t;
+/* câmera de uma parada: largura da foto na tela (sw), foco (fx,fy), multiplicadores no início e no fim da parada */
+function cam(n){
+ const s=S[n],l=L[s.i],port=W<H,asp=l.w/l.h;
+ let sw,ax,ay,m0=1,m1=s.m1==null?1.05:s.m1;const fx=s.fx==null?.5:s.fx,fy=s.fy==null?.535:s.fy;
+ if(s.rw){sw=(port?.94:.62)*W/s.rw;ax=port?W/2:W*.62;ay=H*(port?.4:.46);m0=1.05;m1=1}
+ else{sw=Math.max(W,H*asp)*(s.det?(port?1.15:1.05):(port?1:1.1))*(port?1:(s.zl||1));ax=port?W/2:W*.56;ay=H/2}
+ const h=sw/asp;
+ ax=Math.min(Math.max(ax,W-(1-fx)*sw),fx*sw);ay=Math.min(Math.max(ay,H-(1-fy)*h),fy*h);
+ return{i:s.i,sw,fx,fy,ax,ay,m0,m1}}
+function put(c,sw,fx,fy,ax,ay,op,bl,z){
+ const l=L[c.i],sc=sw/l.w,h=l.h*sc;
+ l.mn.style.transform='translate('+(ax-fx*sw).toFixed(1)+'px,'+(ay-fy*h).toFixed(1)+'px) scale('+sc.toFixed(4)+')';
+ l.ly.style.opacity=op;l.ly.style.zIndex=z;l.ly.style.filter=bl>.3?'blur('+bl.toFixed(1)+'px)':'none'}
+function frame(Tt){
+ for(const k in L)L[k].ly.style.opacity=0;
+ vc.style.opacity=0;
+ let i=0;while(i<ST.length-1&&Tt>=st0[i]+ST[i].d)i++;
+ if(i!==ci){ci=i;pump()}
+ const c=ST[i],t=Math.min(1,Math.max(0,(Tt-st0[i])/c.d));let act;
+ if(c.k==='hold'){const a=cam(c.a);put(a,a.sw*lerp(a.m0,a.m1,t),a.fx,a.fy,a.ax,a.ay,1,0,1);act=c.a%T.length}
+ else{
+  const a=cam(c.a),b=cam(c.b);act=(t<.5?c.a:c.b)%T.length;
+  if(c.v){
+   const v=c.v,pa=.14,pb=.93,u=Math.min(1,Math.max(0,(t-pa)/(pb-pa))),ee=u+(sm(0,1,u)-u)*.5,bs=Math.pow(Math.sin(Math.PI*u),.8);
+   const M0=vmat(a,a.sw*a.m1,v.A0),M1=vmat(b,b.sw*b.m0,v.A1);
+   const have=drawVid(v,v.rev?(v.N-1)*(1-ee):(v.N-1)*ee,4.2*bs,14*bs);
+   vc.style.filter=bs*3.2>.3?'blur('+(3.2*bs).toFixed(1)+'px)':'none';
+   vc.style.transform='matrix('+M0.map((x,j)=>(x+(M1[j]-x)*ee).toFixed(5)).join(',')+')';
+   vc.style.opacity=!have?0:t<pa?sm(0,pa,t):t>pb?1-sm(pb,1,t):1;
+   const q=sm(.3,.7,t);
+   put(a,a.sw*a.m1,a.fx,a.fy,a.ax,a.ay,1-q,0,1);
+   put(b,b.sw*b.m0,b.fx,b.fy,b.ax,b.ay,q,0,2);
+   vc.style.zIndex=3;
+  }
+  else if(a.i===b.i){const e=sm(0,1,t),swa=a.sw*a.m1,swb=b.sw*b.m0;
+   put(a,Math.exp(lerp(Math.log(swa),Math.log(swb),e)),lerp(a.fx,b.fx,e),lerp(a.fy,b.fy,e),lerp(a.ax,b.ax,e),lerp(a.ay,b.ay,e),1,0,1)}
+  else{
+   const e1=sm(0,.75,t),e2=sm(.25,1,t);
+   put(a,a.sw*a.m1*(1+.55*e1),a.fx,a.fy,a.ax,a.ay,1,5*e1,1);
+   put(b,b.sw*b.m0*(1+.45*(1-e2)),b.fx,b.fy,b.ax,b.ay,sm(.2,.8,t),5*(1-e2),2)}
+ }
+ {const nx=ST[i+1],pv=ST[i-1];if(nx&&nx.v)warm(nx.v.o+slotOf(nx.v,nx.v.rev?nx.v.N-1:0));if(pv&&pv.v)warm(pv.v.o+slotOf(pv.v,pv.v.rev?0:pv.v.N-1))}
+ sEls.forEach((e,j)=>e.classList.toggle('on',j===act));
+ dEls.forEach((e,j)=>e.classList.toggle('on',j===act));
+ document.getElementById('ct').textContent=(act+1)+' de '+T.length;
+}
+const FORCE=new Set([]);
+function splitTxt(t){const m=t.match(/[^.!?]+[.!?]+\s*/g);if(!m||m.length<2||t.length<=200)return null;let best=1,bd=1e9;for(let k=1;k<m.length;k++){const a=m.slice(0,k).join('').length,df=Math.abs(a-t.length*.4);if(df<bd){bd=df;best=k}}return[m.slice(0,best).join('').trim(),m.slice(best).join('').trim()]}
+T.forEach((s,i)=>{
+ const d=document.createElement('div');d.className='s';
+ const sp=FORCE.has(i)?['',s[2]]:(!S[i].det?splitTxt(s[2]):null);if(sp)d.classList.add('sp');if(FORCE.has(i))d.classList.add('fs');
+ d.innerHTML='<div class="hd"><small></small><h2></h2><p class="p1"></p></div>'+(sp?'<p class="p2"></p>':'')+(s[3]?'':'');
+ const q=k=>d.querySelector(k);q('small').textContent=s[0];q('h2').textContent=s[1];q('.p1').textContent=sp?sp[0]:s[2];if(sp)q('.p2').textContent=sp[1];txt.appendChild(d);
+ const b=document.createElement('button');b.setAttribute('aria-label',s[1]);
+ const j=ST.findIndex(x=>x.k==='hold'&&x.a===i);
+ b.onclick=()=>{tw=null;queued=null;goTo(st0[j],true)};dots.appendChild(b);
+});
+const sEls=[...txt.children],dEls=[...dots.children];
+/* textos divididos (celular em pé): a metade de cima termina logo acima do carro e a de baixo começa logo abaixo, por passo */
+const EDGE={};
+const mqSp=matchMedia('(max-width:899px) and (orientation:portrait)');
+function layoutSp(){const Hh=innerHeight,sa=parseFloat(getComputedStyle(document.documentElement).paddingTop)||0;sEls.forEach((e,i)=>{if(!e.classList.contains('sp'))return;const hd=e.querySelector('.hd'),p2=e.querySelector('.p2'),E=EDGE[i];if(!mqSp.matches||!E){hd.style.top='';p2.style.top='';return}hd.style.top=Math.max(sa+58,E[0]*Hh-hd.offsetHeight)+'px';p2.style.top=(E[1]*Hh)+'px'})}
+layoutSp();addEventListener('resize',layoutSp);addEventListener('orientationchange',layoutSp);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layoutSp);
+addEventListener('resize',()=>{W=innerWidth;H=LH();setVar()});
+let cur=0,tw=null,queued=null,pendDir=0;
+function tick(now){autoStep(now||performance.now());tweenStep(now||performance.now());
+ const m=SC.scrollHeight-SC.clientHeight,p=m>0?Math.min(1,Math.max(0,SC.scrollTop/m)):0;
+ cur+=(p-cur)*(auto||tw?1:.12);if(Math.abs(p-cur)<1e-4)cur=p;
+ frame(cur*TOT);
+ document.getElementById('bar').style.width=(cur*100)+'%';
+ document.getElementById('hint').style.opacity=(cur<.02&&!auto)?1:0;
+ requestAnimationFrame(tick)}
+/* rolagem automática: espera ~10 s em cada texto e passa rápido pelos giros; qualquer gesto do visitante pausa */
+let HOLD_SEC=10,MOVE_UPS=2.2;
+let auto=false,apos=0,alast=0;
+const abtn=document.getElementById('auto');
+const ICO={play:'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z"/></svg>',pause:'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.5h2.6v9H2.5zM6.9 1.5h2.6v9H6.9z"/></svg>'};
+function setAuto(on){auto=on;if(on){tw=null;queued=null;pendDir=0}if(typeof wlSync==='function')setTimeout(wlSync,0);WR=on?(innerWidth>=innerHeight&&innerWidth>=900?28:22):9;abtn.setAttribute('aria-pressed',on?'true':'false');abtn.innerHTML=on?ICO.pause:ICO.play;abtn.setAttribute('aria-label',on?'Pausar rolagem automática':'Rolagem automática');abtn.title=abtn.getAttribute('aria-label');
+ if(on){const m=SC.scrollHeight-SC.clientHeight;apos=m>0?Math.min(1,SC.scrollTop/m)*TOT:0;if(atEnd())apos=0;alast=performance.now()}}
+function segAt(x){let j=0;while(j<ST.length-1&&x>=st0[j]+ST[j].d)j++;return j}
+function autoStep(now){if(!auto)return;const dt=Math.min(.05,Math.max(0,(now-alast)/1000));alast=now;
+ const j=segAt(apos),s=ST[j],last=j===ST.length-1,nx=ST[j+1];
+ let np=apos+(s.k==='hold'?s.d/(last?1:HOLD_SEC):MOVE_UPS)*dt;
+ if(s.k==='hold'&&nx&&nx.v&&!packOK[nx.v.k])np=Math.min(np,st0[j]+s.d-.001);
+ apos=np;
+ if(apos>=TOT){apos=0;cur=0;SC.scrollTo({top:0,behavior:'instant'});return}
+ const m=SC.scrollHeight-SC.clientHeight;SC.scrollTo({top:apos/TOT*m,behavior:'instant'})}
+const fsb=document.getElementById('fs'),de=document.documentElement;
+const FSI={on:'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 4.5v-3h3M7.5 1.5h3v3M10.5 7.5v3h-3M4.5 10.5h-3v-3"/></svg>',off:'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 1.5v3h-3M10.5 4.5h-3v-3M7.5 10.5v-3h3M1.5 7.5h3v3"/></svg>'};
+const fsOK=!!(document.fullscreenEnabled&&de.requestFullscreen);
+const inFS=()=>!!document.fullscreenElement;
+function fsUpd(){const o=inFS();fsb.innerHTML=o?FSI.off:FSI.on;fsb.setAttribute('aria-pressed',o?'true':'false');fsb.setAttribute('aria-label',o?'Sair da tela cheia':'Tela cheia');fsb.title=fsb.getAttribute('aria-label')}
+function enterFS(){if(fsOK&&!inFS()){try{const r=de.requestFullscreen({navigationUI:'hide'});if(r&&r.catch)r.catch(()=>{})}catch(e){}}}
+if(fsOK){fsb.hidden=false;fsUpd();document.addEventListener('fullscreenchange',fsUpd);fsb.addEventListener('click',()=>{if(inFS()){try{document.exitFullscreen()}catch(e){}}else enterFS()})}
+let wl=null;
+async function wlSync(){const need=auto||!!document.fullscreenElement;
+ try{if(need&&!wl&&navigator.wakeLock&&document.visibilityState==='visible'){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}
+ else if(!need&&wl){const w=wl;wl=null;await w.release()}}catch(e){wl=null}}
+document.addEventListener('fullscreenchange',wlSync);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')wlSync()});
+try{SC.focus({preventScroll:true})}catch(e){}
+abtn.addEventListener('click',()=>{const on=!auto;setAuto(on);if(on)enterFS();wlSync()});
+['wheel','touchstart'].forEach(ev=>addEventListener(ev,e=>{if(auto&&!(e.target&&e.target.closest&&e.target.closest('#auto')))setAuto(false)},{passive:true}));
+addEventListener('keydown',e=>{if(auto&&['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(e.key)&&!(e.target&&e.target.closest&&e.target.closest('#auto')))setAuto(false)});
+dots.addEventListener('click',()=>{if(auto)setAuto(false)});
+setAuto(false);
+let _ty=0;
+const atEnd=()=>{const m=SC.scrollHeight-SC.clientHeight;return m>0&&SC.scrollTop>=m-2&&cur>.995};
+const wrap=()=>{SC.scrollTo({top:0,behavior:'instant'});cur=0};
+/* navegação por gesto: um deslize para cima (ou giro do scroll, ou seta) leva ao passo seguinte e um para baixo ao anterior; a animação roda sozinha, ~0,5 s por giro */
+SC.style.overflowY='hidden';SC.style.touchAction='none';
+const HS=[];ST.forEach((s,j)=>{if(s.k==='hold')HS.push(st0[j])});
+const HU=9,MU=3;/* unidades da linha do tempo por segundo: nos giros ~0,5 s; nas pausas quase instantâneo */
+const cx=()=>{const m=SC.scrollHeight-SC.clientHeight;return m>0?SC.scrollTop/m*TOT:0};
+function pieces(x0,x1,k){const d=x1>=x0?1:-1,lo=Math.min(x0,x1),hi=Math.max(x0,x1),out=[];
+ for(let j=0;j<ST.length;j++){const a=Math.max(lo,st0[j]),b=Math.min(hi,st0[j]+ST[j].d);if(b>a+1e-6)out.push({a:d>0?a:b,b:d>0?b:a,t:(b-a)/((ST[j].k==='hold'?HU:MU)*k)})}
+ if(d<0)out.reverse();return out}
+function missing(x0,x1){const lo=Math.min(x0,x1),hi=Math.max(x0,x1);return ST.some((s,j)=>s.v&&!packOK[s.v.k]&&packSt[s.v.k]!==false&&st0[j]+s.d>lo+1e-6&&st0[j]<hi-1e-6)}
+function goTo(x1,fast){let x0=cx();if(Math.abs(x1-x0)<1e-3)return;
+ /* salto longo (bolinhas, Home, End): vai direto ao passo vizinho do destino e anima só o último giro */
+ if(fast){const lo=Math.min(x0,x1),hi=Math.max(x0,x1),mid=HS.filter(h=>h>lo+.03&&h<hi-.03);
+  if(mid.length){const nb=x1>x0?mid[mid.length-1]:mid[0],m=SC.scrollHeight-SC.clientHeight;SC.scrollTo({top:nb/TOT*m,behavior:'instant'});cur=nb/TOT;x0=nb}}
+ const T1=pieces(x0,x1,1).reduce((a,q)=>a+q.t,0),T=fast?Math.min(T1/2,1.2):T1,P=pieces(x0,x1,T1/T);
+ const go=()=>{WR=innerWidth>=innerHeight&&innerWidth>=900?28:22;tw={P,T,x1,t0:performance.now()}};
+ if(missing(x0,x1)){queued={go,x0,x1,until:performance.now()+6000};pump()}else go()}
+function tweenStep(now){
+ if(queued&&(!missing(queued.x0,queued.x1)||now>queued.until)){const q=queued;queued=null;q.go()}
+ if(!tw)return;
+ let el=(now-tw.t0)/1000,x=tw.x1;const done=el>=tw.T;
+ if(!done)for(const q of tw.P){if(el<=q.t){x=q.a+(q.b-q.a)*(q.t>0?el/q.t:1);break}el-=q.t}
+ const m=SC.scrollHeight-SC.clientHeight;SC.scrollTo({top:x/TOT*m,behavior:'instant'});
+ if(done){tw=null;WR=9;if(pendDir){const d=pendDir;pendDir=0;nav(d)}}}
+function nav(dir){if(tw||queued){pendDir=dir;return}const x=cx();
+ if(dir>0){const n=HS.find(h=>h>x+.03);if(n===undefined){wrap();return}goTo(n)}
+ else{let q;for(const h of HS)if(h<x-.03)q=h;if(q!==undefined)goTo(q)}}
+let lastWh=0;
+addEventListener('wheel',e=>{const now=performance.now(),quiet=now-lastWh>160;lastWh=now;if(Math.abs(e.deltaY)<3||!quiet||tw||queued)return;nav(e.deltaY>0?1:-1)},{passive:true});
+let tY=0,tX=0,tDone=false;
+addEventListener('touchstart',e=>{if(e.touches.length!==1){tDone=true;return}tY=e.touches[0].clientY;tX=e.touches[0].clientX;tDone=false},{passive:true});
+addEventListener('touchmove',e=>{if(e.cancelable)e.preventDefault();if(tDone||e.touches.length!==1)return;
+ const dy=e.touches[0].clientY-tY,dx=e.touches[0].clientX-tX;
+ if(Math.abs(dy)>26&&Math.abs(dy)>Math.abs(dx)*1.2){tDone=true;nav(dy<0?1:-1)}},{passive:false});
+addEventListener('keydown',e=>{const t=e.target,btn=t&&t.tagName==='BUTTON';
+ if(['ArrowDown','PageDown'].includes(e.key)||(e.key===' '&&!btn)){e.preventDefault();nav(1)}
+ else if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();nav(-1)}
+ else if(e.key==='Home'){e.preventDefault();tw=null;queued=null;goTo(HS[0],true)}
+ else if(e.key==='End'){e.preventDefault();tw=null;queued=null;goTo(HS[HS.length-1],true)}});
+if(matchMedia('(pointer:coarse)').matches)document.getElementById('hint').textContent='Deslize para cima';
+pump();
+tick();
+</script>
+<script src="/cookies.js" defer></script>
+</body>
+</html>
