@@ -45,7 +45,7 @@ button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
 <script>
 (function(){
 "use strict";
-var N=73,W=1080,H=1920,CAR_Y=920;
+var N=73,W=1080,H=1920;
 var STILL=["still1.webp","still3.webp"],NAMES=["Frente","3/4 frontal"];
 var cv=document.getElementById("c"),cx=cv.getContext("2d",{alpha:false});
 var frames=new Array(N),stills=[null,null],loaded=0,ready=false;
@@ -62,33 +62,51 @@ function resize(){dpr=Math.min(2,window.devicePixelRatio||1);vw=innerWidth;vh=in
 addEventListener("resize",resize);
 var vc=document.getElementById("v"),cx2=vc.getContext("2d"),dir=1,vOn=false;
 function sm(a,b,x){x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)}
-function paint(ctx,img,alpha,ox,edges){
-  var s=vw/W,hh=H*s,dy=vh/2-CAR_Y*s;
+/* câmera: acompanha o carro e compensa o crescimento dele no meio da órbita (medido nos quadros) */
+var KI=[0,9,18,27,36,45,54,63,72],KW=[530,520,560,690,810,880,850,670,555],KC=[540,530,505,505,510,520,515,525,532];
+var TW=[],TC=[];
+(function(){
+  function lin(K,f){var i=0;while(i<K.length-2&&f>KI[i+1])i++;var t=(f-KI[i])/(KI[i+1]-KI[i]);return K[i]+(K[i+1]-K[i])*t}
+  for(var f=0;f<N;f++){TW[f]=lin(KW,f);TC[f]=lin(KC,f)}
+  for(var p=0;p<3;p++){[TW,TC].forEach(function(T){var o=T.slice();for(var f=0;f<N;f++){var a=o[Math.max(0,f-2)],b=o[Math.max(0,f-1)],c=o[f],d=o[Math.min(N-1,f+1)],e=o[Math.min(N-1,f+2)];T[f]=(a+2*b+3*c+2*d+e)/9}})}
+})();
+function cam(f){
+  f=Math.max(0,Math.min(N-1,f));var i=Math.min(N-2,Math.floor(f)),t=f-i;
+  var w=TW[i]+(TW[i+1]-TW[i])*t,cxu=TC[i]+(TC[i+1]-TC[i])*t;
+  var port=vh>vw*1.05;
+  var Se=Math.min((port?.9:.74)*vw,.64*vh*1.6);
+  var S=Math.min((port?.97:.92)*vw,Se*Math.pow(w/TW[0],.35));
+  var c=Math.max(vw/W,S/w);
+  var ox=Math.min(0,Math.max(vw-W*c,vw/2-cxu*c)),oy=vh*.45-975*c;
+  return{c:c,ox:ox,oy:oy};
+}
+function paintCam(ctx,img,alpha,k,dx,edges){
+  var hh=H*k.c;
   ctx.globalAlpha=alpha;
-  ctx.drawImage(img,ox||0,dy,vw,hh);
+  ctx.drawImage(img,k.ox+(dx||0),k.oy,W*k.c,hh);
   if(edges){
-    if(dy>0)ctx.drawImage(img,0,0,img.width,1,0,0,vw,dy+1);
-    var bot=dy+hh;if(bot<vh)ctx.drawImage(img,0,img.height-1,img.width,1,0,bot-1,vw,vh-bot+1);
+    if(k.oy>0)ctx.drawImage(img,0,0,img.width,1,k.ox,0,W*k.c,k.oy+1);
+    var bot=k.oy+hh;if(bot<vh)ctx.drawImage(img,0,img.height-1,img.width,1,k.ox,bot-1,W*k.c,vh-bot+1);
   }
   ctx.globalAlpha=1;
 }
 function base(a,b,q){
   cx.fillStyle="#090b10";cx.fillRect(0,0,vw,vh);
-  paint(cx,stills[a],1,0,true);
-  if(b!==a&&q>0)paint(cx,stills[b],q,0,true);
+  paintCam(cx,stills[a],1,cam(a?N-1:0),0,true);
+  if(b!==a&&q>0)paintCam(cx,stills[b],q,cam(b?N-1:0),0,true);
 }
 // vídeo com desfoque de movimento: várias amostras de frames somadas + rastro horizontal (igual à página da Audi)
 function vid(fpos,R,dx){
-  var s=vw/W,hh=H*s,dy=vh/2-CAR_Y*s;
+  var k=cam(fpos);
   var O=R<.2?[0]:R<.8?[0,-1,1]:R<1.6?[0,-1,1,-.5,.5]:[0,-1,1,-.8,.8,-.6,.6,-.4,.4,-.2,.2];
   cx2.clearRect(0,0,vw,vh);
-  for(var k=0;k<O.length;k++){
-    var i=Math.max(0,Math.min(N-1,Math.round(fpos+O[k]*R)));
-    cx2.globalAlpha=1/(k+1);cx2.drawImage(frames[i],O[k]*dx*s,dy,vw,hh);
+  for(var j=0;j<O.length;j++){
+    var i=Math.max(0,Math.min(N-1,Math.round(fpos+O[j]*R)));
+    paintCam(cx2,frames[i],1/(j+1),k,O[j]*dx*k.c,false);
   }
   cx2.globalAlpha=1;
   cx2.globalCompositeOperation="destination-in";
-  var g=cx2.createLinearGradient(0,dy,0,dy+hh);
+  var g=cx2.createLinearGradient(0,k.oy,0,k.oy+H*k.c);
   g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(.02,"#000");g.addColorStop(.98,"#000");g.addColorStop(1,"rgba(0,0,0,0)");
   cx2.fillStyle=g;cx2.fillRect(0,0,vw,vh);
   cx2.globalCompositeOperation="source-over";
