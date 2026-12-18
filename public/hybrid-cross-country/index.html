@@ -88,7 +88,7 @@ body.lite .s small,body.lite .s h2,body.lite .s p{text-shadow:none!important}
 @media(min-width:900px){#txt{bottom:calc(env(safe-area-inset-bottom,0px) + 32px)}.shade::before{background:linear-gradient(0deg,rgba(6,8,12,.55) 0%,rgba(6,8,12,.22) 22%,transparent 46%)}.s.cv{justify-content:center}.s.cv .bt{max-width:430px}.s p{font-size:15px}.s small{font-size:14px}.s h2{font-size:clamp(30px,3.6vw,50px)}.s.cv h2{font-size:clamp(40px,5vw,72px)}.tp{max-width:330px}body.msm .tp{padding-right:0}#txt{max-width:430px}body.rsd #txt{left:auto;width:410px;right:max(70px,env(safe-area-inset-right,0px))}body.rsd .s{text-align:left}#legs{font-size:13.5px}#legs li{padding:3px 10px}#cap{font-size:14px;max-width:260px}}
 @media(max-height:560px) and (orientation:landscape){.s h2{font-size:26px}.s.cv h2{font-size:34px}.s p{font-size:12px;line-height:1.3}.s small{font-size:11px}#txt{max-width:300px}#legs{display:none}.tp{max-width:240px}#logo{height:min(24vh,110px)}body.rsd #txt{left:210px;right:64px;width:auto;max-width:none}}
 @media(prefers-reduced-motion:reduce){.s,#logo,#mapw,#cap,#legs{transition:none}.mr{animation:none}}
-</style>
+.top,#dots{transition:opacity .7s ease}.dim .top,.dim #dots{opacity:.1;pointer-events:none}.dim .top *{pointer-events:none!important}</style>
 </head>
 <body>
 <div id="stage"></div>
@@ -338,6 +338,11 @@ function tick(now){now=now||performance.now();const dt=Math.min(.1,(now-last)/10
 layoutMap();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>frame(X));
 tick();
+(function(){const R=document.documentElement;let last=Date.now();
+function wake(){last=Date.now();R.classList.remove('dim')}
+['pointerdown','touchstart','mousemove','keydown','wheel'].forEach(e=>addEventListener(e,wake,{passive:true,capture:true}));
+document.addEventListener('fullscreenchange',wake);
+setInterval(()=>{const on=auto&&!!document.fullscreenElement;if(on&&Date.now()-last>4000)R.classList.add('dim');else if(!on)R.classList.remove('dim')},400)})();
 </script>
 <script src="/cookies.js" defer></script>
 </body>

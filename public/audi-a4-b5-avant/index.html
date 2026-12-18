@@ -52,7 +52,7 @@ html,body{height:100%;overflow:hidden}
 @media(max-width:899px) and (orientation:portrait){.s.sp{transform:none}.s.sp .hd{position:fixed;left:max(20px,env(safe-area-inset-left,0px));right:64px;top:calc(env(safe-area-inset-top,0px) + 58px);text-shadow:0 1px 14px rgba(0,0,0,.65)}.s.sp .p2{margin-top:0;position:fixed;left:max(20px,env(safe-area-inset-left,0px));right:64px;text-shadow:0 1px 14px rgba(0,0,0,.65)}.s.sp .hd p{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.s{transition:none}}
 .top a.bk{display:inline-flex;align-items:center;gap:9px;padding:6px 10px 6px 0}.top a.bk img{height:22px;width:auto;display:block}.top a.bk:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:4px}
-</style>
+.top,#dots{transition:opacity .7s ease}.dim .top,.dim #dots{opacity:.1;pointer-events:none}.dim .top *{pointer-events:none!important}</style>
 </head>
 <body>
 <div id="sc" tabindex="-1">
@@ -303,6 +303,11 @@ addEventListener('keydown',e=>{const t=e.target,btn=t&&t.tagName==='BUTTON';
 if(matchMedia('(pointer:coarse)').matches)document.getElementById('hint').textContent='Deslize para cima';
 pump();
 tick();
+(function(){const R=document.documentElement;let last=Date.now();
+function wake(){last=Date.now();R.classList.remove('dim')}
+['pointerdown','touchstart','mousemove','keydown','wheel'].forEach(e=>addEventListener(e,wake,{passive:true,capture:true}));
+document.addEventListener('fullscreenchange',wake);
+setInterval(()=>{const on=auto&&!!document.fullscreenElement;if(on&&Date.now()-last>4000)R.classList.add('dim');else if(!on)R.classList.remove('dim')},400)})();
 </script>
 <script src="/cookies.js" defer></script>
 </body>
